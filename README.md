@@ -1,6 +1,6 @@
 # Catálogo tienda online · COD México
 
-Sitio estático para catálogo con **pago contra entrega (COD)** y cierre por **WhatsApp**. Pensado para publicarse en GitHub Pages con un flujo local primero y migración a GitHub al final.
+Sitio estático para catálogo con **pago contra entrega (COD)** y cierre por **WhatsApp**, publicado en GitHub Pages.
 
 ## Estado actual
 
@@ -8,7 +8,7 @@ Sitio estático para catálogo con **pago contra entrega (COD)** y cierre por **
 - **Fase 1 · Home pública:** completada. `index.html` en español (`es-MX`), catálogo dinámico desde `data/productos.json`, diseño propio y Bootstrap 5.3 local (sin CDN).
 - **Fase 2 · Panel admin:** completada. `admin/` estático con CRUD de productos, imágenes WebP y configuración. En local guarda directo en el proyecto; en GitHub Pages publica con un PAT fine-grained usando la Git Data API.
 - **Fase 3 · Detalle, carrito y checkout COD:** completada. `producto.html` muestra la ficha del producto, carrito persistente con vista previa lateral y formulario COD validado que cierra el pedido por WhatsApp.
-- **Fase 4 · QA y migración a GitHub:** en curso. QA local (pruebas negativas, accesibilidad básica y simulación de publicación en subruta) y SEO completados; falta crear el repositorio remoto, publicar y probar el PAT en vivo.
+- **Fase 4 · QA y migración a GitHub:** QA local (pruebas negativas, accesibilidad básica y simulación de publicación en subruta) y SEO completados. Migración al repositorio `hroot1999/mi-tienda`: pendiente de confirmar push y activación de Pages; prueba del PAT en vivo pendiente.
 
 El catálogo incluye un **producto de prueba** (`productos/5x-tinte-jengibre-shampo-quitacanas/`) con imagen SVG de demostración. Se reemplazará o eliminará desde el panel cuando esté listo.
 
@@ -43,13 +43,13 @@ npm run serve        # servidor local en http://localhost:4173
 - `index.html` y `producto.html` incluyen `title`, `description`, `robots`, `canonical`, Open Graph (`og:*`) y Twitter Card con una imagen de portada 1200×630 en `assets/img/og-portada.png`.
 - En la home, el título y la descripción sociales siguen `data/config.json` (`seo.titulo` y `seo.descripcion`).
 - En el detalle, `producto.js` actualiza al cargar el producto `title`, `description`, `canonical`, `og:url`, `og:title`/`og:description`, `og:image` (URL absoluta de la primera imagen) y sus equivalentes de Twitter. Los estados de error o "producto no encontrado" se marcan con `noindex, follow` y quedan fuera de `index`.
-- Los `canonical`, `og:url` y `og:image` estáticos usan la URL prevista de Pages (`https://hroot1999.github.io/catalogo-tienda-online/`). Si cambias de repositorio, usuario o dominio propio, actualiza esas etiquetas en `index.html` y `producto.html`.
+- Los `canonical`, `og:url` y `og:image` estáticos usan la URL prevista de Pages (`https://hroot1999.github.io/mi-tienda/`). Si cambias de repositorio, usuario o dominio propio, actualiza esas etiquetas en `index.html` y `producto.html`.
 - `robots.txt` permite la tienda y excluye `/admin/`. (En un proyecto de GitHub Pages los buscadores leen el `robots.txt` del dominio raíz; el panel además lleva `noindex, nofollow` en su propia página).
 
 ## Panel de administración
 
 - **En local:** `http://localhost:4173/admin/` (con `npm run serve` activo). El servidor detecta el modo local y ofrece una API de desarrollo (`/api/admin/*`) que escribe en `productos/`, `data/config.json` y regenera `data/productos.json`. Esa API **no se publica** en Pages.
-- **En GitHub Pages:** `https://hroot1999.github.io/catalogo-tienda-online/admin/`. Al no existir la API local, el panel pide un **token fine-grained de GitHub** y trabaja contra `hroot1999/catalogo-tienda-online` (rama `main`).
+- **En GitHub Pages:** `https://hroot1999.github.io/mi-tienda/admin/`. Al no existir la API local, el panel pide un **token fine-grained de GitHub** y trabaja contra `hroot1999/mi-tienda` (rama `main`).
 
 Qué permite:
 
@@ -61,7 +61,7 @@ Qué permite:
 ### Token fine-grained (solo modo GitHub Pages)
 
 1. GitHub → **Settings → Developer settings → Personal access tokens → Fine-grained tokens** → *Generate new token*.
-2. **Repository access:** *Only select repositories* → `hroot1999/catalogo-tienda-online`.
+2. **Repository access:** *Only select repositories* → `hroot1999/mi-tienda`.
 3. **Permissions → Repository permissions:** *Contents: Read and write* (Metadata de lectura se activa solo). No requiere otros permisos.
 4. Pega el token en el panel. Se guarda **solo en `sessionStorage`** de esa pestaña, se borra al cerrar sesión o la pestaña y nunca se guarda en archivos del proyecto. No lo compartas ni lo subas al repositorio.
 
@@ -119,13 +119,13 @@ La Action publica únicamente `index.html`, `producto.html`, `robots.txt`, `.noj
 - **Validaciones:** estructura, tipos, imágenes existentes, pesos máximos (2 MB raster / 512 KB SVG), WhatsApp mexicano y lint editorial que bloquea promesas médicas o regulatorias (cura, garantiza, medicinal, tratamiento, etc.).
 - **Edición editorial:** todos los textos del catálogo se insertan con `textContent`, nunca con `innerHTML`.
 
-## Publicación en GitHub (cuando se decida migrar)
+## Publicación en GitHub
 
-1. Crear el repositorio remoto `hroot1999/catalogo-tienda-online` (vacío) en GitHub.
-2. `git remote add origin <url>` y `git push -u origin main`.
-3. En **Settings → Pages → Build and deployment**, elegir **GitHub Actions**.
-4. Cada push a `main` ejecuta `npm ci`, valida, genera `data/productos.json`, arma `_site/` (incluido `admin/`) y despliega.
-5. El panel queda en `https://hroot1999.github.io/catalogo-tienda-online/admin/` y usa el PAT fine-grained con permiso **Contents: Read & Write** solo sobre ese repositorio.
+- **Repositorio:** `https://github.com/hroot1999/mi-tienda` (rama `main`).
+- **Remoto:** `git remote add origin https://github.com/hroot1999/mi-tienda.git` (si ya existe, `git remote set-url origin ...`) y `git push -u origin main`.
+- **Pages:** en **Settings → Pages → Build and deployment**, elegir **GitHub Actions** como origen.
+- Cada push a `main` ejecuta `npm ci`, valida, genera `data/productos.json`, arma `_site/` (incluido `admin/`) y despliega.
+- Con Pages activo, la tienda queda en `https://hroot1999.github.io/mi-tienda/` y el panel en `https://hroot1999.github.io/mi-tienda/admin/`; el panel usa el PAT fine-grained con permiso **Contents: Read & Write** solo sobre ese repositorio.
 
 ## Convenciones
 

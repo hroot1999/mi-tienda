@@ -6,7 +6,7 @@
 - Fase activa: Fase 4 — QA local y SEO hechos; falta migración a GitHub y prueba en vivo del PAT (Fases 0, 1, 2 y 3 completadas)
 
 ## Contexto y fuentes
-- Repo GitHub: `hroot1999/catalogo-tienda-online` (catálogo estático; aún sin remoto)
+- Repo GitHub: `hroot1999/mi-tienda` (catálogo estático; aún sin remoto)
 - Repo local: `C:\Users\DELL\Downloads\droppi\page`, rama `main`; identidad local provisional `Desarrollo Local <local@localhost>`
 - Git for Windows 2.56.1 instalado con winget; Node 26 / npm 11 / Python 3.14 disponibles
 - Plantillas base: `respaldo/plantillas/homepage` y `respaldo/plantillas/item` (no se publican)
@@ -16,7 +16,7 @@
 
 ## Decisiones vigentes
 - Admin estático `admin/` + PAT fine-grained de GitHub en `sessionStorage` (Contents: Read & Write); sin backend en Pages.
-- Admin detecta modo: en `localhost/127.0.0.1` usa API local de `npm run serve` (`scripts/lib/admin-local.mjs`); si no existe `/api/admin/estado`, usa `GitHubBackend` (`assets/js/admin/api.js`, owner `hroot1999`, repo `catalogo-tienda-online`, rama `main`).
+- Admin detecta modo: en `localhost/127.0.0.1` usa API local de `npm run serve` (`scripts/lib/admin-local.mjs`); si no existe `/api/admin/estado`, usa `GitHubBackend` (`assets/js/admin/api.js`, owner `hroot1999`, repo `mi-tienda`, rama `main`).
 - Publicación GitHub: commit atómico con Git Data API (blobs → tree con `sha:null` para bajas → commit → PATCH ref, reintenta hasta 3 veces si cambia la rama).
 - API local solo escucha `127.0.0.1`, exige `Content-Type: application/json` y `Origin` local en POST; no se publica en Pages.
 - `data/productos.json` lo genera `npm run build` / GitHub Action; ignorado en Git. Pages se despliega con `.github/workflows/pages.yml` (copia `admin/` y `producto.html` a `_site/`).
@@ -26,7 +26,7 @@
 - Imágenes del admin: canvas a WebP (lado mayor 1200 px, calidad 0.82→0.5, máx. 2 MB), máximo 6 por producto; previews vía data URL (local o blobs de GitHub).
 - Carrito en `localStorage` clave `tc_carrito_v1`: solo `{slug, presentacionId, cantidad}` (máx. 30 líneas, 99 uds.); nombres/precios/importes se resuelven contra `data/productos.json` y se podan líneas inválidas. Carrito lateral offcanvas + checkout COD en `producto.html`; envío abre `wa.me` (`noopener noreferrer`), vacía carrito, limpia el formulario y muestra panel de éxito. Sin costo de envío inventado (se confirma por WhatsApp).
 - `producto.html?slug=<slug>` muestra el detalle; `?carrito=1` sin slug usa el primer producto del índice para abrir el carrito desde la home. Tarjetas de la home enlazan al detalle y conservan botón de WhatsApp.
-- SEO: `index.html` y `producto.html` con canonical/OG/Twitter absolutos a `https://hroot1999.github.io/catalogo-tienda-online/`; `assets/img/og-portada.png` (1200×630); `robots.txt` excluye `/admin/` y el workflow lo copia. El detalle actualiza por JS title/description/canonical/og:url/og:image (absoluta del producto); estados de error o no encontrado usan `noindex, follow`.
+- SEO: `index.html` y `producto.html` con canonical/OG/Twitter absolutos a `https://hroot1999.github.io/mi-tienda/`; `assets/img/og-portada.png` (1200×630); `robots.txt` excluye `/admin/` y el workflow lo copia. El detalle actualiza por JS title/description/canonical/og:url/og:image (absoluta del producto); estados de error o no encontrado usan `noindex, follow`.
 - Todo se desarrolla en local; migración a GitHub al finalizar.
 
 ## Hecho (2026-12-26)
@@ -42,7 +42,7 @@
 - [x] Pruebas Fase 4 local: negativas y catálogo simulado 93/93 (multi-presentación, galería, relacionados, filtros, carrito obsoleto/corrupto, «99+», catálogo vacío, fallos 503 de JSON/config, WhatsApp inválido); simulación de Pages en subruta 19/19; 50 referencias revisadas sin roturas; regresión completa (unidad, admin API/UI/GitHub, home, producto 144/144, `npm run check`) OK.
 
 ## Pendientes / próximos pasos
-- [ ] Fase 4 migración: sin `gh` CLI, sin `GITHUB_TOKEN`/`GH_TOKEN` y sin remoto configurado; requiere URL del repo `hroot1999/catalogo-tienda-online`, push de `main`, Pages Source = GitHub Actions y prueba en vivo del PAT.
+- [ ] Fase 4 migración: sin `gh` CLI, sin `GITHUB_TOKEN`/`GH_TOKEN` y sin remoto configurado; requiere URL del repo `hroot1999/mi-tienda`, push de `main`, Pages Source = GitHub Actions y prueba en vivo del PAT.
 - [ ] Antes de publicar: revisar identidad git local provisional (`Desarrollo Local <local@localhost>`).
 - [ ] Recomendado tras migrar: probar el panel real en Pages con un PAT fine-grained de prueba.
 

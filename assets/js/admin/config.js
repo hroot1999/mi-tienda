@@ -4,6 +4,6 @@
  */
 export const REPO_GITHUB = Object.freeze({
   owner: "hroot1999",
-  repo: "catalogo-tienda-online",
+  repo: "mi-tienda",
   branch: "main",
 });
