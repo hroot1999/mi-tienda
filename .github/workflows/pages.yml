@@ -39,7 +39,7 @@ jobs:
       - name: Preparar sitio publicable
         run: |
           mkdir -p _site
-          cp index.html producto.html .nojekyll _site/
+          cp index.html producto.html robots.txt .nojekyll _site/
           cp -r admin assets data productos _site/
 
       - name: Configurar GitHub Pages

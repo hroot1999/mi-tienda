@@ -42,6 +42,19 @@ export function recortarTexto(texto, maximo) {
   return `${(ultimoEspacio > maximo * 0.6 ? corte.slice(0, ultimoEspacio) : corte).trimEnd()}…`;
 }
 
+/** Actualiza el atributo content de una meta etiqueta si existe y el valor no está vacío. */
+export function fijarMeta(selector, valor) {
+  const limpio = String(valor ?? "").trim();
+  const elemento = $(selector);
+  if (elemento && limpio) elemento.setAttribute("content", limpio);
+}
+
+/** Actualiza el href de un enlace del head (canonical, iconos, etc.). */
+export function fijarEnlace(rel, href) {
+  const elemento = $(`link[rel="${rel}"]`);
+  if (elemento && href) elemento.setAttribute("href", href);
+}
+
 /**
  * Aplica la configuración de data/config.json a los elementos con [data-cfg],
  * los enlaces [data-wa], el hero (si existe en la página) y el SEO base.
@@ -59,10 +72,17 @@ export function aplicarConfig(config) {
   asignarTexto("#hero-titulo", config?.hero?.titulo);
   asignarTexto("#hero-subtitulo", config?.hero?.subtitulo);
 
-  if (config?.seo?.titulo) document.title = config.seo.titulo;
-  const metaDescripcion = $('meta[name="description"]');
-  if (metaDescripcion && config?.seo?.descripcion) {
-    metaDescripcion.setAttribute("content", config.seo.descripcion);
+  if (tienda.nombre) fijarMeta('meta[property="og:site_name"]', tienda.nombre);
+
+  if (config?.seo?.titulo) {
+    document.title = config.seo.titulo;
+    fijarMeta('meta[property="og:title"]', config.seo.titulo);
+    fijarMeta('meta[name="twitter:title"]', config.seo.titulo);
+  }
+  if (config?.seo?.descripcion) {
+    fijarMeta('meta[name="description"]', config.seo.descripcion);
+    fijarMeta('meta[property="og:description"]', config.seo.descripcion);
+    fijarMeta('meta[name="twitter:description"]', config.seo.descripcion);
   }
 
   if (!esWhatsAppValido(tienda.whatsapp)) {

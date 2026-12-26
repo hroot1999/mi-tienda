@@ -4,6 +4,8 @@ import {
   aplicarConfig,
   asignarTexto,
   crearEtiqueta,
+  fijarEnlace,
+  fijarMeta,
   obtenerJson,
   recortarTexto,
 } from "./tienda.js";
@@ -146,6 +148,7 @@ function mostrarEstadoProducto(tipo, titulo, detalle) {
   refs.contenido.hidden = true;
   refs.estadoContenedor.replaceChildren();
   refs.estadoContenedor.hidden = false;
+  fijarMeta('meta[name="robots"]', "noindex, follow");
 
   const esError = tipo === "error";
   const caja = document.createElement("div");
@@ -372,11 +375,39 @@ function renderizarDescripcion() {
 function renderizarProducto() {
   const producto = estado.producto;
   const nombreTienda = estado.config?.tienda?.nombre ?? "Mi Tienda";
+  const tituloSeo = `${producto.nombre} | ${nombreTienda}`;
+  const descripcionSeo = recortarTexto(
+    producto.descripcion_corta || producto.descripcion || "",
+    160,
+  );
 
-  document.title = `${producto.nombre} | ${nombreTienda}`;
-  const metaDescripcion = $('meta[name="description"]');
-  if (metaDescripcion) {
-    metaDescripcion.setAttribute("content", recortarTexto(producto.descripcion_corta, 160));
+  // SEO y metadatos sociales de la ficha (el HTML trae valores por defecto para rastreadores sin JS).
+  document.title = tituloSeo;
+  fijarMeta('meta[name="description"]', descripcionSeo);
+  fijarMeta('meta[property="og:title"]', tituloSeo);
+  fijarMeta('meta[name="twitter:title"]', tituloSeo);
+  fijarMeta('meta[property="og:description"]', descripcionSeo);
+  fijarMeta('meta[name="twitter:description"]', descripcionSeo);
+  fijarMeta('meta[property="og:site_name"]', nombreTienda);
+  fijarMeta('meta[name="robots"]', "index, follow");
+
+  const urlAbsoluta = new URL(
+    `producto.html?slug=${encodeURIComponent(producto.slug)}`,
+    window.location.href,
+  ).href;
+  fijarEnlace("canonical", urlAbsoluta);
+  fijarMeta('meta[property="og:url"]', urlAbsoluta);
+
+  const primeraImagen = Array.isArray(producto.imagenes) ? producto.imagenes[0]?.archivo : "";
+  if (primeraImagen) {
+    const imagenAbsoluta = new URL(rutaImagen(primeraImagen), window.location.href).href;
+    const imagenAlt = `${producto.nombre} · ${nombreTienda}`;
+    fijarMeta('meta[property="og:image"]', imagenAbsoluta);
+    fijarMeta('meta[name="twitter:image"]', imagenAbsoluta);
+    fijarMeta('meta[property="og:image:alt"]', imagenAlt);
+    fijarMeta('meta[name="twitter:image:alt"]', imagenAlt);
+    $('meta[property="og:image:width"]')?.removeAttribute("content");
+    $('meta[property="og:image:height"]')?.removeAttribute("content");
   }
 
   refs.migaProducto.textContent = producto.nombre;

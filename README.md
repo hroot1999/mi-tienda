@@ -8,7 +8,7 @@ Sitio estático para catálogo con **pago contra entrega (COD)** y cierre por **
 - **Fase 1 · Home pública:** completada. `index.html` en español (`es-MX`), catálogo dinámico desde `data/productos.json`, diseño propio y Bootstrap 5.3 local (sin CDN).
 - **Fase 2 · Panel admin:** completada. `admin/` estático con CRUD de productos, imágenes WebP y configuración. En local guarda directo en el proyecto; en GitHub Pages publica con un PAT fine-grained usando la Git Data API.
 - **Fase 3 · Detalle, carrito y checkout COD:** completada. `producto.html` muestra la ficha del producto, carrito persistente con vista previa lateral y formulario COD validado que cierra el pedido por WhatsApp.
-- **Fase 4 · QA y migración a GitHub:** pendiente.
+- **Fase 4 · QA y migración a GitHub:** en curso. QA local (pruebas negativas, accesibilidad básica y simulación de publicación en subruta) y SEO completados; falta crear el repositorio remoto, publicar y probar el PAT en vivo.
 
 El catálogo incluye un **producto de prueba** (`productos/5x-tinte-jengibre-shampo-quitacanas/`) con imagen SVG de demostración. Se reemplazará o eliminará desde el panel cuando esté listo.
 
@@ -37,6 +37,14 @@ npm run serve        # servidor local en http://localhost:4173
 - **Carrito:** se guarda en `localStorage` bajo `tc_carrito_v1` solo como `{ slug, presentacionId, cantidad }` (máximo 30 líneas y 99 unidades por línea). Los nombres, precios e importes siempre se resuelven contra `data/productos.json`; si un producto o presentación desaparece, la línea se poda. La vista previa lateral (offcanvas) permite cambiar cantidades, quitar líneas, vaciar y continuar al formulario. El botón «Carrito» de la navegación de la home enlaza a `producto.html?carrito=1`, que abre la vista previa.
 - **Checkout COD:** formulario en la misma página con nombre completo, teléfono mexicano de 10 dígitos (acepta `+52` o `52`), código postal de 5 dígitos, estado (32 entidades), ciudad o municipio, colonia opcional, calle y número, y referencias. Validación en vivo y al enviar; los errores se anuncian por campo y con un resumen general.
 - **Envío:** al validar, el pedido se arma como mensaje de texto y se abre `https://wa.me/525630795302?text=...` en pestaña nueva con `noopener noreferrer`; el carrito se vacía, se limpia el formulario y queda un panel de éxito con enlace para reabrir WhatsApp. El costo de envío no se inventa: se indica que se confirma por WhatsApp según el código postal.
+
+## SEO y metadatos sociales
+
+- `index.html` y `producto.html` incluyen `title`, `description`, `robots`, `canonical`, Open Graph (`og:*`) y Twitter Card con una imagen de portada 1200×630 en `assets/img/og-portada.png`.
+- En la home, el título y la descripción sociales siguen `data/config.json` (`seo.titulo` y `seo.descripcion`).
+- En el detalle, `producto.js` actualiza al cargar el producto `title`, `description`, `canonical`, `og:url`, `og:title`/`og:description`, `og:image` (URL absoluta de la primera imagen) y sus equivalentes de Twitter. Los estados de error o "producto no encontrado" se marcan con `noindex, follow` y quedan fuera de `index`.
+- Los `canonical`, `og:url` y `og:image` estáticos usan la URL prevista de Pages (`https://hroot1999.github.io/catalogo-tienda-online/`). Si cambias de repositorio, usuario o dominio propio, actualiza esas etiquetas en `index.html` y `producto.html`.
+- `robots.txt` permite la tienda y excluye `/admin/`. (En un proyecto de GitHub Pages los buscadores leen el `robots.txt` del dominio raíz; el panel además lleva `noindex, nofollow` en su propia página).
 
 ## Panel de administración
 
@@ -72,6 +80,7 @@ Cada guardado en modo GitHub crea un commit atómico (blobs → árbol → commi
 .
 ├─ index.html                  # Home pública
 ├─ producto.html               # Detalle, carrito lateral y checkout COD
+├─ robots.txt                  # Rastreo: tienda permitida, /admin/ excluido
 ├─ admin/index.html            # Panel de administración (noindex, CSP)
 ├─ assets/
 │  ├─ css/styles.css           # Estilos de la tienda
@@ -100,7 +109,7 @@ Cada guardado en modo GitHub crea un commit atómico (blobs → árbol → commi
 ├─ AGENTS.MD · MEMORIA.MD
 ```
 
-La Action publica únicamente `index.html`, `producto.html`, `.nojekyll`, `admin/`, `assets/`, `data/` y `productos/`. `respaldo/`, `scripts/`, `docs/` y `node_modules/` nunca llegan a Pages.
+La Action publica únicamente `index.html`, `producto.html`, `robots.txt`, `.nojekyll`, `admin/`, `assets/`, `data/` y `productos/`. `respaldo/`, `scripts/`, `docs/` y `node_modules/` nunca llegan a Pages.
 
 ## Datos
 

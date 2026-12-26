@@ -3,7 +3,7 @@
 ## Metadatos de memoria
 - Última actualización: 2026-12-26
 - Presupuesto de líneas: <= 200 (si llega a ~185-200, pedir compactación antes de escribir)
-- Fase activa: Fase 4 — QA y migración a GitHub (Fases 0, 1, 2 y 3 completadas)
+- Fase activa: Fase 4 — QA local y SEO hechos; falta migración a GitHub y prueba en vivo del PAT (Fases 0, 1, 2 y 3 completadas)
 
 ## Contexto y fuentes
 - Repo GitHub: `hroot1999/catalogo-tienda-online` (catálogo estático; aún sin remoto)
@@ -26,6 +26,7 @@
 - Imágenes del admin: canvas a WebP (lado mayor 1200 px, calidad 0.82→0.5, máx. 2 MB), máximo 6 por producto; previews vía data URL (local o blobs de GitHub).
 - Carrito en `localStorage` clave `tc_carrito_v1`: solo `{slug, presentacionId, cantidad}` (máx. 30 líneas, 99 uds.); nombres/precios/importes se resuelven contra `data/productos.json` y se podan líneas inválidas. Carrito lateral offcanvas + checkout COD en `producto.html`; envío abre `wa.me` (`noopener noreferrer`), vacía carrito, limpia el formulario y muestra panel de éxito. Sin costo de envío inventado (se confirma por WhatsApp).
 - `producto.html?slug=<slug>` muestra el detalle; `?carrito=1` sin slug usa el primer producto del índice para abrir el carrito desde la home. Tarjetas de la home enlazan al detalle y conservan botón de WhatsApp.
+- SEO: `index.html` y `producto.html` con canonical/OG/Twitter absolutos a `https://hroot1999.github.io/catalogo-tienda-online/`; `assets/img/og-portada.png` (1200×630); `robots.txt` excluye `/admin/` y el workflow lo copia. El detalle actualiza por JS title/description/canonical/og:url/og:image (absoluta del producto); estados de error o no encontrado usan `noindex, follow`.
 - Todo se desarrolla en local; migración a GitHub al finalizar.
 
 ## Hecho (2026-12-26)
@@ -37,10 +38,12 @@
 - [x] Fase 3: `producto.html`, `assets/js/{tienda,carrito,checkout,tarjeta-producto,producto}.js`, `catalogo.js` e `index.html` actualizados, CSS de detalle/carrito/checkout, workflow copia `producto.html`; README actualizado.
 - [x] Pruebas Fase 3: unidad en Node 19/19 (carrito y checkout); Chrome headless 144/144 (detalle, galería, cantidades, carrito lateral, persistencia, validaciones, envío `wa.me`, éxito, `?carrito=1`, slugs inválidos, 1440 y 390 px, consola/red limpias); `probar-home.mjs` OK; `npm run check` OK.
 - [x] Bug corregido: Bootstrap pisaba el ancho del offcanvas con `--bs-offcanvas-width` (400 px); fijado a 420 px.
+- [x] Fase 4 local (2026-12-26): SEO/OG/Twitter/canonical, `og-portada.png`, `robots.txt`, metadatos dinámicos en detalle y `noindex` en errores; README actualizado.
+- [x] Pruebas Fase 4 local: negativas y catálogo simulado 93/93 (multi-presentación, galería, relacionados, filtros, carrito obsoleto/corrupto, «99+», catálogo vacío, fallos 503 de JSON/config, WhatsApp inválido); simulación de Pages en subruta 19/19; 50 referencias revisadas sin roturas; regresión completa (unidad, admin API/UI/GitHub, home, producto 144/144, `npm run check`) OK.
 
 ## Pendientes / próximos pasos
-- [ ] Fase 4: pruebas negativas, SEO, migración a GitHub (`git remote`, push, Pages Source = GitHub Actions) y prueba en vivo del PAT.
-- [ ] Antes de publicar: revisar identidad git local provisional.
+- [ ] Fase 4 migración: sin `gh` CLI, sin `GITHUB_TOKEN`/`GH_TOKEN` y sin remoto configurado; requiere URL del repo `hroot1999/catalogo-tienda-online`, push de `main`, Pages Source = GitHub Actions y prueba en vivo del PAT.
+- [ ] Antes de publicar: revisar identidad git local provisional (`Desarrollo Local <local@localhost>`).
 - [ ] Recomendado tras migrar: probar el panel real en Pages con un PAT fine-grained de prueba.
 
 ## Bitácora breve
@@ -48,3 +51,4 @@
 - 2026-12-26: Definido rol experto, gobernanza de `AGENTS.md` y tope de 200 líneas en `MEMORIA.md`.
 - 2026-12-26: Fase 2 completada y probada en local y contra mock de GitHub; commit de cierre en `main`.
 - 2026-12-26: Fase 3 completada y probada (unidad, Chrome headless escritorio/móvil); commit de cierre en `main`.
+- 2026-12-26: Fase 4 local (SEO y QA negativa) completada; migración a GitHub pendiente de credenciales/URL.
