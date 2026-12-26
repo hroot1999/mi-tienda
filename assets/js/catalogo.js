@@ -1,7 +1,12 @@
-import { anioActual, formatearPrecio } from "./formato.js";
-import { construirEnlaceWhatsApp, formatearTelefonoWhatsApp, esWhatsAppValido } from "./whatsapp.js";
+import { anioActual } from "./formato.js";
+import { $, aplicarConfig, asignarTexto, obtenerJson } from "./tienda.js";
+import { crearTarjetaProducto } from "./tarjeta-producto.js";
+import {
+  CLAVE_CARRITO,
+  actualizarContadoresCarrito,
+  podarCarrito,
+} from "./carrito.js";
 
-const $ = (selector, raiz = document) => raiz.querySelector(selector);
 const $$ = (selector, raiz = document) => [...raiz.querySelectorAll(selector)];
 
 const estado = {
@@ -17,164 +22,15 @@ const dom = {
   conteo: $("#catalogo-conteo"),
 };
 
-async function obtenerJson(url) {
-  const respuesta = await fetch(url, { cache: "no-store" });
-  if (!respuesta.ok) {
-    throw new Error(`No se pudo cargar ${url} (HTTP ${respuesta.status}).`);
-  }
-  return respuesta.json();
-}
-
-function asignarTexto(selector, valor) {
-  for (const elemento of $$(selector)) {
-    if (typeof valor === "string" && valor.trim() !== "") {
-      elemento.textContent = valor;
-    }
-  }
-}
-
-function aplicarConfig(config) {
-  const tienda = config.tienda ?? {};
-  asignarTexto('[data-cfg="tienda.nombre"]', tienda.nombre);
-  asignarTexto('[data-cfg="tienda.envios"]', tienda.envios);
-  asignarTexto('[data-cfg="tienda.pago"]', tienda.pago);
-  asignarTexto('[data-cfg="tienda.horario"]', tienda.horario);
-  asignarTexto('[data-cfg="pie.texto"]', config.pie?.texto);
-  asignarTexto('[data-cfg="tienda.whatsapp"]', formatearTelefonoWhatsApp(tienda.whatsapp));
-
-  asignarTexto("#hero-etiqueta", config.hero?.etiqueta);
-  asignarTexto("#hero-titulo", config.hero?.titulo);
-  asignarTexto("#hero-subtitulo", config.hero?.subtitulo);
-
-  if (config.seo?.titulo) document.title = config.seo.titulo;
-  const metaDescripcion = $('meta[name="description"]');
-  if (metaDescripcion && config.seo?.descripcion) {
-    metaDescripcion.setAttribute("content", config.seo.descripcion);
-  }
-
-  if (!esWhatsAppValido(tienda.whatsapp)) {
-    throw new Error("El número de WhatsApp de data/config.json no es válido.");
-  }
-
-  for (const enlace of $$("a[data-wa]")) {
-    const mensaje = enlace.dataset.waMensaje || tienda.whatsapp_mensaje || "";
-    enlace.href = construirEnlaceWhatsApp(tienda.whatsapp, mensaje);
-    enlace.hidden = false;
-  }
-}
-
-function mensajeParaProducto(producto) {
-  if (producto.presentaciones.length === 1) {
-    const presentacion = producto.presentaciones[0];
-    const precio = formatearPrecio(presentacion.precio, producto.moneda);
-    return `Hola, quiero pedir: ${producto.nombre} — ${presentacion.nombre} (${precio}). ¿Me confirmas disponibilidad y envío?`;
-  }
-  return `Hola, quiero información sobre: ${producto.nombre}. ¿Me ayudas a elegir la presentación?`;
-}
-
-function crearEtiqueta(texto, clase) {
-  const span = document.createElement("span");
-  span.className = clase;
-  span.textContent = texto;
-  return span;
-}
-
-function crearTarjeta(producto) {
-  const columna = document.createElement("div");
-  columna.className = "col";
-
-  const articulo = document.createElement("article");
-  articulo.className = "card producto-card h-100";
-  articulo.setAttribute("aria-labelledby", `producto-${producto.slug}`);
-
-  const figura = document.createElement("div");
-  figura.className = "producto-imagen";
-
-  const imagen = document.createElement("img");
-  imagen.src = producto.imagen_principal;
-  imagen.alt = producto.imagenes?.[0]?.alt ?? producto.nombre;
-  imagen.width = 640;
-  imagen.height = 640;
-  imagen.loading = "lazy";
-  imagen.decoding = "async";
-  figura.append(imagen);
-
-  if (Array.isArray(producto.etiquetas) && producto.etiquetas.length > 0) {
-    figura.append(crearEtiqueta(producto.etiquetas[0], "producto-etiqueta"));
-  }
-
-  const cuerpo = document.createElement("div");
-  cuerpo.className = "card-body producto-cuerpo";
-
-  const categoria = document.createElement("p");
-  categoria.className = "producto-categoria";
-  categoria.textContent = producto.categoria;
-
-  const titulo = document.createElement("h3");
-  titulo.className = "producto-titulo";
-  titulo.id = `producto-${producto.slug}`;
-  titulo.textContent = producto.nombre;
-
-  const descripcion = document.createElement("p");
-  descripcion.className = "producto-descripcion";
-  descripcion.textContent = producto.descripcion_corta;
-
-  const precios = document.createElement("div");
-  precios.className = "producto-precios";
-
-  const precio = document.createElement("span");
-  precio.className = "producto-precio";
-  const prefijo = producto.tiene_multiples_presentaciones ? "Desde " : "";
-  precio.textContent = `${prefijo}${formatearPrecio(producto.precio_desde, producto.moneda)}`;
-
-  precios.append(precio);
-
-  if (Number.isInteger(producto.precio_comparativo_desde)) {
-    const comparativo = document.createElement("span");
-    comparativo.className = "producto-precio-anterior";
-    comparativo.textContent = formatearPrecio(producto.precio_comparativo_desde, producto.moneda);
-    precios.append(comparativo);
-  }
-
-  if (Array.isArray(producto.etiquetas) && producto.etiquetas.length > 1) {
-    const etiquetas = document.createElement("div");
-    etiquetas.className = "producto-etiquetas";
-    for (const texto of producto.etiquetas.slice(1, 3)) {
-      etiquetas.append(crearEtiqueta(texto, "badge-etiqueta"));
-    }
-    cuerpo.append(categoria, titulo, descripcion, etiquetas, precios);
-  } else {
-    cuerpo.append(categoria, titulo, descripcion, precios);
-  }
-
-  const pie = document.createElement("div");
-  pie.className = "card-footer producto-pie";
-
-  const enlace = document.createElement("a");
-  enlace.className = "btn btn-pedir w-100";
-  enlace.target = "_blank";
-  enlace.rel = "noopener noreferrer";
-  enlace.href = construirEnlaceWhatsApp(estado.config.tienda.whatsapp, mensajeParaProducto(producto));
-  enlace.setAttribute("aria-label", `Pedir ${producto.nombre} por WhatsApp`);
-
-  const icono = document.createElement("i");
-  icono.className = "bi bi-whatsapp";
-  icono.setAttribute("aria-hidden", "true");
-  enlace.append(icono, document.createTextNode(" Pedir por WhatsApp"));
-  pie.append(enlace);
-
-  articulo.append(figura, cuerpo, pie);
-  columna.append(articulo);
-  return columna;
-}
-
 function renderizarProductos() {
   const productos =
     estado.categoriaActiva === "Todas"
       ? estado.productos
       : estado.productos.filter((producto) => producto.categoria === estado.categoriaActiva);
 
-  dom.grid.replaceChildren(...productos.map(crearTarjeta));
+  dom.grid.replaceChildren(
+    ...productos.map((producto) => crearTarjetaProducto(producto, estado.config)),
+  );
   dom.grid.hidden = productos.length === 0;
 
   if (dom.conteo) {
@@ -267,6 +123,7 @@ function mostrarEstado(tipo, titulo, detalle = "") {
 
 async function iniciar() {
   mostrarEstado("cargando", "Cargando catálogo…");
+  actualizarContadoresCarrito();
 
   const [resultadoConfig, resultadoIndice] = await Promise.allSettled([
     obtenerJson("data/config.json"),
@@ -295,6 +152,17 @@ async function iniciar() {
   }
 
   estado.productos = Array.isArray(resultadoIndice.value.productos) ? resultadoIndice.value.productos : [];
+
+  // Descarta líneas de productos que ya no están activos y refresca el contador.
+  podarCarrito(estado.productos);
+  actualizarContadoresCarrito();
+
+  window.addEventListener("storage", (evento) => {
+    if (evento.key === CLAVE_CARRITO || evento.key === null) {
+      podarCarrito(estado.productos);
+      actualizarContadoresCarrito();
+    }
+  });
 
   asignarTexto("[data-anio]", String(anioActual()));
 

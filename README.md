@@ -7,7 +7,7 @@ Sitio estático para catálogo con **pago contra entrega (COD)** y cierre por **
 - **Fase 0 · Estructura:** completada. Plantillas originales y landing anterior resguardadas en `respaldo/` (no se publica).
 - **Fase 1 · Home pública:** completada. `index.html` en español (`es-MX`), catálogo dinámico desde `data/productos.json`, diseño propio y Bootstrap 5.3 local (sin CDN).
 - **Fase 2 · Panel admin:** completada. `admin/` estático con CRUD de productos, imágenes WebP y configuración. En local guarda directo en el proyecto; en GitHub Pages publica con un PAT fine-grained usando la Git Data API.
-- **Fase 3 · Detalle, carrito y checkout COD:** pendiente.
+- **Fase 3 · Detalle, carrito y checkout COD:** completada. `producto.html` muestra la ficha del producto, carrito persistente con vista previa lateral y formulario COD validado que cierra el pedido por WhatsApp.
 - **Fase 4 · QA y migración a GitHub:** pendiente.
 
 El catálogo incluye un **producto de prueba** (`productos/5x-tinte-jengibre-shampo-quitacanas/`) con imagen SVG de demostración. Se reemplazará o eliminará desde el panel cuando esté listo.
@@ -29,6 +29,14 @@ npm run serve        # servidor local en http://localhost:4173
 `data/productos.json` es un archivo **generado** (ignorado por Git). Se crea con `npm run build`; GitHub Actions lo genera antes de publicar.
 
 > El sitio usa módulos ES y `fetch`, por lo que debe verse desde `http://localhost:4173` y no abriendo `index.html` con doble clic.
+
+## Tienda: detalle, carrito y checkout COD
+
+- **Detalle:** `producto.html?slug=<slug>` carga `data/config.json` y `data/productos.json`, muestra galería con miniaturas (si hay varias imágenes), etiquetas, presentaciones con precio propio, cantidad (1 a 99) y descripción. Si el slug no existe muestra un estado "no encontrado" con enlaces al catálogo y a WhatsApp.
+- **Tarjetas de la home:** imagen, título y botón «Ver producto» llevan al detalle; el botón de icono abre WhatsApp con el mensaje del producto.
+- **Carrito:** se guarda en `localStorage` bajo `tc_carrito_v1` solo como `{ slug, presentacionId, cantidad }` (máximo 30 líneas y 99 unidades por línea). Los nombres, precios e importes siempre se resuelven contra `data/productos.json`; si un producto o presentación desaparece, la línea se poda. La vista previa lateral (offcanvas) permite cambiar cantidades, quitar líneas, vaciar y continuar al formulario. El botón «Carrito» de la navegación de la home enlaza a `producto.html?carrito=1`, que abre la vista previa.
+- **Checkout COD:** formulario en la misma página con nombre completo, teléfono mexicano de 10 dígitos (acepta `+52` o `52`), código postal de 5 dígitos, estado (32 entidades), ciudad o municipio, colonia opcional, calle y número, y referencias. Validación en vivo y al enviar; los errores se anuncian por campo y con un resumen general.
+- **Envío:** al validar, el pedido se arma como mensaje de texto y se abre `https://wa.me/525630795302?text=...` en pestaña nueva con `noopener noreferrer`; el carrito se vacía, se limpia el formulario y queda un panel de éxito con enlace para reabrir WhatsApp. El costo de envío no se inventa: se indica que se confirma por WhatsApp según el código postal.
 
 ## Panel de administración
 
@@ -63,11 +71,12 @@ Cada guardado en modo GitHub crea un commit atómico (blobs → árbol → commi
 ```text
 .
 ├─ index.html                  # Home pública
+├─ producto.html               # Detalle, carrito lateral y checkout COD
 ├─ admin/index.html            # Panel de administración (noindex, CSP)
 ├─ assets/
 │  ├─ css/styles.css           # Estilos de la tienda
 │  ├─ css/admin.css            # Estilos del panel
-│  ├─ js/                      # formato.js, whatsapp.js, catalogo.js
+│  ├─ js/                      # formato.js, whatsapp.js, tienda.js, carrito.js, checkout.js, tarjeta-producto.js, catalogo.js, producto.js
 │  ├─ js/admin/                # app.js, api.js, validacion.js, imagenes.js, config.js
 │  ├─ img/favicon.svg
 │  └─ vendor/                  # Bootstrap 5.3 + Bootstrap Icons (archivos locales)
@@ -91,7 +100,7 @@ Cada guardado en modo GitHub crea un commit atómico (blobs → árbol → commi
 ├─ AGENTS.MD · MEMORIA.MD
 ```
 
-La Action publica únicamente `index.html`, `.nojekyll`, `admin/`, `assets/`, `data/` y `productos/`. `respaldo/`, `scripts/`, `docs/` y `node_modules/` nunca llegan a Pages.
+La Action publica únicamente `index.html`, `producto.html`, `.nojekyll`, `admin/`, `assets/`, `data/` y `productos/`. `respaldo/`, `scripts/`, `docs/` y `node_modules/` nunca llegan a Pages.
 
 ## Datos
 

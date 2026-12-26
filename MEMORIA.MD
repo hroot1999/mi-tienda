@@ -3,7 +3,7 @@
 ## Metadatos de memoria
 - Última actualización: 2026-12-26
 - Presupuesto de líneas: <= 200 (si llega a ~185-200, pedir compactación antes de escribir)
-- Fase activa: Fase 3 — Detalle, carrito y checkout COD (Fases 0, 1 y 2 completadas)
+- Fase activa: Fase 4 — QA y migración a GitHub (Fases 0, 1, 2 y 3 completadas)
 
 ## Contexto y fuentes
 - Repo GitHub: `hroot1999/catalogo-tienda-online` (catálogo estático; aún sin remoto)
@@ -19,11 +19,13 @@
 - Admin detecta modo: en `localhost/127.0.0.1` usa API local de `npm run serve` (`scripts/lib/admin-local.mjs`); si no existe `/api/admin/estado`, usa `GitHubBackend` (`assets/js/admin/api.js`, owner `hroot1999`, repo `catalogo-tienda-online`, rama `main`).
 - Publicación GitHub: commit atómico con Git Data API (blobs → tree con `sha:null` para bajas → commit → PATCH ref, reintenta hasta 3 veces si cambia la rama).
 - API local solo escucha `127.0.0.1`, exige `Content-Type: application/json` y `Origin` local en POST; no se publica en Pages.
-- `data/productos.json` lo genera `npm run build` / GitHub Action; ignorado en Git. Pages se despliega con `.github/workflows/pages.yml` (copia `admin/` a `_site/`).
+- `data/productos.json` lo genera `npm run build` / GitHub Action; ignorado en Git. Pages se despliega con `.github/workflows/pages.yml` (copia `admin/` y `producto.html` a `_site/`).
 - Frontend con Bootstrap 5.3.9 + Bootstrap Icons 1.13.2 locales en `assets/vendor/` (vía `npm run vendor`) y CSS propio; sin CDN. CSP restrictiva en `index.html` y `admin/index.html` (`connect-src 'self' https://api.github.com`, `img-src 'self' data: blob:`).
 - WhatsApp inicial en `data/config.json`: `525630795302`; validado (10 dígitos MX o 52 + 10; se normaliza a 52+10).
 - Home lee `data/config.json` + `data/productos.json`; CTA por producto abre `wa.me` con mensaje codificado; grid y filtros dinámicos; estados vacío/error. `textContent` en todo dato dinámico.
 - Imágenes del admin: canvas a WebP (lado mayor 1200 px, calidad 0.82→0.5, máx. 2 MB), máximo 6 por producto; previews vía data URL (local o blobs de GitHub).
+- Carrito en `localStorage` clave `tc_carrito_v1`: solo `{slug, presentacionId, cantidad}` (máx. 30 líneas, 99 uds.); nombres/precios/importes se resuelven contra `data/productos.json` y se podan líneas inválidas. Carrito lateral offcanvas + checkout COD en `producto.html`; envío abre `wa.me` (`noopener noreferrer`), vacía carrito, limpia el formulario y muestra panel de éxito. Sin costo de envío inventado (se confirma por WhatsApp).
+- `producto.html?slug=<slug>` muestra el detalle; `?carrito=1` sin slug usa el primer producto del índice para abrir el carrito desde la home. Tarjetas de la home enlazan al detalle y conservan botón de WhatsApp.
 - Todo se desarrolla en local; migración a GitHub al finalizar.
 
 ## Hecho (2026-12-26)
@@ -32,9 +34,11 @@
 - [x] Fase 2: `admin/index.html`, `assets/css/admin.css`, `assets/js/admin/{config,validacion,imagenes,api,app}.js`, `scripts/lib/admin-local.mjs`; `serve.mjs` enruta `/api/admin/*`; workflow publica `admin/`; README actualizado.
 - [x] Pruebas Fase 2: API local 23 comprobaciones OK (alta/edición/baja, rollback con claim médico, config, guards 415/403); UI local en Chrome headless (alta con WebP, eliminar, config, 1440 y 390 px, consola/red limpias); backend GitHub probado contra mock del API por CDP (login 401/OK, listar, editar, crear, eliminar, config, recarga con `sessionStorage`, logout).
 - [x] Bug corregido: confirmar eliminación durante la animación de apertura del modal dejaba el modal abierto; ahora el botón se habilita en `shown.bs.modal`.
+- [x] Fase 3: `producto.html`, `assets/js/{tienda,carrito,checkout,tarjeta-producto,producto}.js`, `catalogo.js` e `index.html` actualizados, CSS de detalle/carrito/checkout, workflow copia `producto.html`; README actualizado.
+- [x] Pruebas Fase 3: unidad en Node 19/19 (carrito y checkout); Chrome headless 144/144 (detalle, galería, cantidades, carrito lateral, persistencia, validaciones, envío `wa.me`, éxito, `?carrito=1`, slugs inválidos, 1440 y 390 px, consola/red limpias); `probar-home.mjs` OK; `npm run check` OK.
+- [x] Bug corregido: Bootstrap pisaba el ancho del offcanvas con `--bs-offcanvas-width` (400 px); fijado a 420 px.
 
 ## Pendientes / próximos pasos
-- [ ] Fase 3: `producto.html`, carrito `localStorage`, vista previa lateral, formulario COD validado (teléfono MX 10 dígitos, CP 5, dirección/referencias) -> WhatsApp; enlazar tarjetas de la home al detalle.
 - [ ] Fase 4: pruebas negativas, SEO, migración a GitHub (`git remote`, push, Pages Source = GitHub Actions) y prueba en vivo del PAT.
 - [ ] Antes de publicar: revisar identidad git local provisional.
 - [ ] Recomendado tras migrar: probar el panel real en Pages con un PAT fine-grained de prueba.
@@ -43,3 +47,4 @@
 - 2026-12-26: Fase 0 + Fase 1 completadas; fijadas decisiones de admin con PAT, índice/Pages por Action, Bootstrap local y WhatsApp inicial.
 - 2026-12-26: Definido rol experto, gobernanza de `AGENTS.md` y tope de 200 líneas en `MEMORIA.md`.
 - 2026-12-26: Fase 2 completada y probada en local y contra mock de GitHub; commit de cierre en `main`.
+- 2026-12-26: Fase 3 completada y probada (unidad, Chrome headless escritorio/móvil); commit de cierre en `main`.
