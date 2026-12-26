@@ -6,7 +6,7 @@ Sitio estático para catálogo con **pago contra entrega (COD)** y cierre por **
 
 - **Fase 0 · Estructura:** completada. Plantillas originales y landing anterior resguardadas en `respaldo/` (no se publica).
 - **Fase 1 · Home pública:** completada. `index.html` en español (`es-MX`), catálogo dinámico desde `data/productos.json`, diseño propio y Bootstrap 5.3 local (sin CDN).
-- **Fase 2 · Panel admin:** pendiente. Será estático (`admin/`) y publicará cambios con un PAT fine-grained de GitHub desde el navegador.
+- **Fase 2 · Panel admin:** completada. `admin/` estático con CRUD de productos, imágenes WebP y configuración. En local guarda directo en el proyecto; en GitHub Pages publica con un PAT fine-grained usando la Git Data API.
 - **Fase 3 · Detalle, carrito y checkout COD:** pendiente.
 - **Fase 4 · QA y migración a GitHub:** pendiente.
 
@@ -30,14 +30,45 @@ npm run serve        # servidor local en http://localhost:4173
 
 > El sitio usa módulos ES y `fetch`, por lo que debe verse desde `http://localhost:4173` y no abriendo `index.html` con doble clic.
 
+## Panel de administración
+
+- **En local:** `http://localhost:4173/admin/` (con `npm run serve` activo). El servidor detecta el modo local y ofrece una API de desarrollo (`/api/admin/*`) que escribe en `productos/`, `data/config.json` y regenera `data/productos.json`. Esa API **no se publica** en Pages.
+- **En GitHub Pages:** `https://hroot1999.github.io/catalogo-tienda-online/admin/`. Al no existir la API local, el panel pide un **token fine-grained de GitHub** y trabaja contra `hroot1999/catalogo-tienda-online` (rama `main`).
+
+Qué permite:
+
+- **Productos:** crear, editar y eliminar. El slug se genera desde el nombre y no cambia al editar. Precios por presentación en MXN, precio anterior opcional, etiquetas, orden, activo y destacado.
+- **Imágenes:** hasta 6 por producto; las nuevas se redimensionan a 1200 px y se convierten a WebP en el navegador (máximo 2 MB). Las existentes se muestran con vista previa y se pueden quitar.
+- **Configuración:** nombre de la tienda, WhatsApp de pedidos (10 dígitos MX o 52 + 10), mensaje inicial, horario, envíos, pago, pie, hero y SEO.
+- **Validación:** el formulario replica las reglas de `scripts/lib/catalogo.mjs` (estructura, precios, imágenes, WhatsApp y lint editorial). El servidor local y GitHub Actions vuelven a validar siempre.
+
+### Token fine-grained (solo modo GitHub Pages)
+
+1. GitHub → **Settings → Developer settings → Personal access tokens → Fine-grained tokens** → *Generate new token*.
+2. **Repository access:** *Only select repositories* → `hroot1999/catalogo-tienda-online`.
+3. **Permissions → Repository permissions:** *Contents: Read and write* (Metadata de lectura se activa solo). No requiere otros permisos.
+4. Pega el token en el panel. Se guarda **solo en `sessionStorage`** de esa pestaña, se borra al cerrar sesión o la pestaña y nunca se guarda en archivos del proyecto. No lo compartas ni lo subas al repositorio.
+
+Cada guardado en modo GitHub crea un commit atómico (blobs → árbol → commit → actualización de la rama) y reintenta si la rama cambió. La tienda publicada se actualiza cuando termina la Action de Pages (≈ 1 minuto).
+
+### Seguridad del panel
+
+- `admin/index.html` tiene `noindex, nofollow` y una CSP que solo permite scripts/estilos propios y conexión a `self` y `https://api.github.com`.
+- La tienda no enlaza al panel.
+- En modo local, la API de desarrollo solo escucha en `127.0.0.1` y rechaza solicitudes de escritura con `Origin` externo o sin `Content-Type: application/json`.
+- Todos los datos dinámicos se pintan con `textContent` y nodos DOM, nunca con `innerHTML`.
+
 ## Estructura
 
 ```text
 .
 ├─ index.html                  # Home pública
+├─ admin/index.html            # Panel de administración (noindex, CSP)
 ├─ assets/
-│  ├─ css/styles.css           # Estilos propios
+│  ├─ css/styles.css           # Estilos de la tienda
+│  ├─ css/admin.css            # Estilos del panel
 │  ├─ js/                      # formato.js, whatsapp.js, catalogo.js
+│  ├─ js/admin/                # app.js, api.js, validacion.js, imagenes.js, config.js
 │  ├─ img/favicon.svg
 │  └─ vendor/                  # Bootstrap 5.3 + Bootstrap Icons (archivos locales)
 ├─ data/
@@ -50,15 +81,17 @@ npm run serve        # servidor local en http://localhost:4173
 │  ├─ build-productos.mjs      # Valida y genera el índice
 │  ├─ validar-datos.mjs
 │  ├─ vendor.mjs               # Copia Bootstrap local desde node_modules
-│  ├─ serve.mjs                # Servidor de desarrollo
-│  └─ lib/catalogo.mjs         # Reglas de validación y construcción
+│  ├─ serve.mjs                # Servidor de desarrollo + API local del panel
+│  └─ lib/
+│     ├─ catalogo.mjs          # Reglas de validación y construcción
+│     └─ admin-local.mjs       # API local del panel (solo desarrollo)
 ├─ .github/workflows/pages.yml # Valida, genera índice y publica Pages
 ├─ respaldo/                   # Landing anterior y plantillas originales (no se publica)
 ├─ docs/                       # Documentación adicional (se agrega por fase)
 ├─ AGENTS.MD · MEMORIA.MD
 ```
 
-La Action publica únicamente `index.html`, `.nojekyll`, `assets/`, `data/` y `productos/`. `respaldo/`, `scripts/`, `docs/` y `node_modules/` nunca llegan a Pages.
+La Action publica únicamente `index.html`, `.nojekyll`, `admin/`, `assets/`, `data/` y `productos/`. `respaldo/`, `scripts/`, `docs/` y `node_modules/` nunca llegan a Pages.
 
 ## Datos
 
@@ -73,8 +106,8 @@ La Action publica únicamente `index.html`, `.nojekyll`, `assets/`, `data/` y `p
 1. Crear el repositorio remoto `hroot1999/catalogo-tienda-online` (vacío) en GitHub.
 2. `git remote add origin <url>` y `git push -u origin main`.
 3. En **Settings → Pages → Build and deployment**, elegir **GitHub Actions**.
-4. Cada push a `main` ejecuta `npm ci`, valida, genera `data/productos.json`, arma `_site/` y despliega.
-5. Para el panel admin (Fase 2) se usará un PAT fine-grained con permiso **Contents: Read & Write** solo sobre ese repositorio.
+4. Cada push a `main` ejecuta `npm ci`, valida, genera `data/productos.json`, arma `_site/` (incluido `admin/`) y despliega.
+5. El panel queda en `https://hroot1999.github.io/catalogo-tienda-online/admin/` y usa el PAT fine-grained con permiso **Contents: Read & Write** solo sobre ese repositorio.
 
 ## Convenciones
 

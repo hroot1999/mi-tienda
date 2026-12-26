@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Panel de administración · Mi Tienda</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#0b2f1e" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'self'"
+    />
+    <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg" />
+    <link rel="stylesheet" href="../assets/vendor/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="../assets/vendor/bootstrap-icons/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+    <link rel="stylesheet" href="../assets/css/admin.css" />
+  </head>
+  <body class="admin-body">
+    <a class="skip-link" href="#admin-principal">Saltar al contenido</a>
+
+    <header class="admin-topbar">
+      <div class="admin-topbar-inner">
+        <a class="admin-marca" href="#admin-principal">
+          <span class="tc-marca-icono" aria-hidden="true"><i class="bi bi-bag-heart-fill"></i></span>
+          <span>Panel de administración</span>
+        </a>
+        <div class="admin-topbar-acciones">
+          <span id="admin-modo-badge" class="admin-badge" hidden></span>
+          <a class="btn-admin-ghost" href="../index.html" target="_blank" rel="noopener noreferrer">
+            <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+            Ver tienda
+          </a>
+          <button type="button" class="btn-admin-ghost" id="btn-salir" hidden>
+            <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+            Cerrar sesión
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="admin-principal" class="admin-main">
+      <div class="container">
+        <!-- Carga inicial -->
+        <section id="vista-carga" class="admin-carga" aria-live="polite">
+          <div class="spinner-border" role="status" aria-label="Cargando panel"></div>
+          <p class="mb-0">Preparando el panel…</p>
+        </section>
+
+        <!-- Error fatal -->
+        <section id="vista-error" class="admin-login" hidden>
+          <div class="admin-login-card text-center">
+            <span class="admin-login-icono admin-login-icono-error" aria-hidden="true"><i class="bi bi-exclamation-triangle"></i></span>
+            <h1>No se pudo abrir el panel</h1>
+            <p id="error-fatal-texto" role="alert"></p>
+            <button type="button" class="btn btn-admin-primary" id="btn-reintentar">
+              <i class="bi bi-arrow-clockwise" aria-hidden="true"></i>
+              Recargar
+            </button>
+          </div>
+        </section>
+
+        <!-- Login con PAT (modo GitHub Pages) -->
+        <section id="vista-login" class="admin-login" aria-labelledby="login-titulo" hidden>
+          <div class="admin-login-card">
+            <span class="admin-login-icono" aria-hidden="true"><i class="bi bi-github"></i></span>
+            <p class="eyebrow">Publicación en GitHub</p>
+            <h1 id="login-titulo">Conecta tu repositorio</h1>
+            <p>
+              El panel en GitHub Pages es estático: para guardar cambios necesita un
+              <strong>token fine-grained</strong> con permiso de escritura sobre el repositorio del catálogo.
+            </p>
+            <form id="form-login" novalidate>
+              <label for="input-token" class="form-label">Token de GitHub (fine-grained) *</label>
+              <input
+                type="password"
+                class="form-control"
+                id="input-token"
+                name="token"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="github_pat_…"
+                required
+              />
+              <div class="form-text">
+                Se guarda solo en esta pestaña (<code>sessionStorage</code>) y se borra al cerrarla. No se envía a ningún
+                servidor que no sea <code>api.github.com</code>.
+              </div>
+              <div id="login-error" class="admin-alerta admin-alerta-error" role="alert" hidden></div>
+              <button type="submit" class="btn btn-admin-primary w-100 mt-2" id="btn-conectar">
+                <i class="bi bi-plug" aria-hidden="true"></i>
+                <span id="btn-conectar-texto">Conectar y cargar catálogo</span>
+              </button>
+            </form>
+
+            <ol class="admin-login-pasos">
+              <li>
+                Abre GitHub → <strong>Settings → Developer settings → Personal access tokens → Fine-grained tokens</strong>
+                y pulsa <em>Generate new token</em>.
+              </li>
+              <li>
+                En <strong>Repository access</strong> elige <em>Only select repositories</em> y selecciona
+                <code>hroot1999/catalogo-tienda-online</code>.
+              </li>
+              <li>
+                En <strong>Permissions → Repository permissions</strong> asigna <strong>Contents: Read and write</strong>.
+                Metadata de lectura se activa solo.
+              </li>
+              <li>Genera el token, cópialo y pégalo aquí. No lo compartas ni lo guardes en archivos del proyecto.</li>
+            </ol>
+
+            <p class="mb-0">
+              <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">
+                Crear un token fine-grained en GitHub
+                <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+              </a>
+            </p>
+          </div>
+        </section>
+
+        <!-- Aplicación -->
+        <div id="vista-app" hidden>
+          <div class="admin-cabecera">
+            <div>
+              <p class="eyebrow">Administración</p>
+              <h1 id="admin-titulo-vista">Productos</h1>
+              <p id="admin-subtitulo-vista" class="admin-subtitulo">Administra el catálogo que se publica en la tienda.</p>
+            </div>
+          </div>
+
+          <nav class="admin-tabs" aria-label="Secciones del panel">
+            <button type="button" class="admin-tab is-active" id="tab-productos" data-vista="productos" aria-current="page">
+              <i class="bi bi-box-seam" aria-hidden="true"></i>
+              Productos
+            </button>
+            <button type="button" class="admin-tab" id="tab-configuracion" data-vista="configuracion">
+              <i class="bi bi-sliders" aria-hidden="true"></i>
+              Configuración
+            </button>
+          </nav>
+
+          <div id="admin-aviso" class="admin-aviso" role="status" aria-live="polite" hidden></div>
+
+          <!-- Listado de productos -->
+          <section id="vista-productos" class="admin-vista" aria-labelledby="tab-productos">
+            <div class="admin-bloque">
+              <div class="admin-bloque-cabecera">
+                <div>
+                  <h2>Catálogo</h2>
+                  <p id="productos-resumen">Cargando productos…</p>
+                </div>
+                <button type="button" id="btn-nuevo-producto" class="btn btn-admin-primary">
+                  <i class="bi bi-plus-lg" aria-hidden="true"></i>
+                  Nuevo producto
+                </button>
+              </div>
+
+              <div id="productos-vacio" class="estado-caja estado-vacio" hidden>
+                <i class="bi bi-box-seam" aria-hidden="true"></i>
+                <p class="estado-titulo">Aún no hay productos en el catálogo</p>
+                <p class="estado-detalle">Usa «Nuevo producto» para crear el primero. Se guardará en productos/&lt;slug&gt;/.</p>
+              </div>
+
+              <div id="productos-lista" class="admin-productos-lista" hidden></div>
+            </div>
+          </section>
+
+          <!-- Formulario de producto -->
+          <section id="vista-formulario" class="admin-vista" aria-labelledby="form-titulo" hidden>
+            <form id="form-producto" novalidate>
+              <div class="admin-bloque">
+                <div class="admin-bloque-cabecera">
+                  <div>
+                    <h2 id="form-titulo">Nuevo producto</h2>
+                    <p>Los campos marcados con * son obligatorios. El producto se guarda en <code>productos/&lt;slug&gt;/</code>.</p>
+                  </div>
+                  <button type="button" class="btn btn-admin-ghost" id="btn-cancelar-form">
+                    <i class="bi bi-arrow-left" aria-hidden="true"></i>
+                    Volver al listado
+                  </button>
+                </div>
+
+                <div id="form-errores" class="admin-alerta admin-alerta-error" role="alert" tabindex="-1" hidden></div>
+
+                <div class="row g-4">
+                  <div class="col-lg-7">
+                    <h3 class="admin-subtitulo-bloque">Información del producto</h3>
+
+                    <div class="mb-3">
+                      <label class="form-label" for="prod-nombre">Nombre del producto *</label>
+                      <input class="form-control" id="prod-nombre" maxlength="100" autocomplete="off" required />
+                    </div>
+
+                    <div class="row g-3">
+                      <div class="col-md-6">
+                        <label class="form-label" for="prod-slug">Slug *</label>
+                        <input class="form-control" id="prod-slug" maxlength="80" autocomplete="off" spellcheck="false" required aria-describedby="prod-slug-ayuda" />
+                        <div class="form-text" id="prod-slug-ayuda">
+                          Se genera desde el nombre. Solo minúsculas, números y guiones; no se puede cambiar después de crear el producto.
+                        </div>
+                      </div>
+                      <div class="col-md-6">
+                        <label class="form-label" for="prod-categoria">Categoría *</label>
+                        <input class="form-control" id="prod-categoria" list="categorias-lista" maxlength="40" autocomplete="off" required />
+                        <datalist id="categorias-lista"></datalist>
+                      </div>
+                    </div>
+
+                    <div class="mt-3">
+                      <label class="form-label" for="prod-descripcion-corta">Descripción corta *</label>
+                      <textarea class="form-control" id="prod-descripcion-corta" rows="2" maxlength="220" required></textarea>
+                      <div class="form-text">Entre 10 y 220 caracteres. Se muestra en la tarjeta del catálogo.</div>
+                    </div>
+
+                    <div class="mt-3">
+                      <label class="form-label" for="prod-descripcion">Descripción completa *</label>
+                      <textarea class="form-control" id="prod-descripcion" rows="5" maxlength="3000" required></textarea>
+                      <div class="form-text">Entre 20 y 3000 caracteres. Sin promesas médicas, curativas ni regulatorias.</div>
+                    </div>
+
+                    <div class="mt-3">
+                      <label class="form-label" for="prod-etiquetas">Etiquetas</label>
+                      <input class="form-control" id="prod-etiquetas" maxlength="200" autocomplete="off" placeholder="Ej. Sin amoníaco, Edición especial" />
+                      <div class="form-text">Máximo 6, separadas por coma. La primera se muestra como insignia en la tarjeta.</div>
+                    </div>
+
+                    <h3 class="admin-subtitulo-bloque mt-4">Presentaciones y precios</h3>
+                    <p class="form-text mt-0">
+                      Cada presentación es una opción de compra con su precio entero en pesos mexicanos. La de menor precio
+                      se muestra en la tarjeta y, si hay varias, se antepone «Desde».
+                    </p>
+                    <div id="presentaciones-lista" class="admin-lista-presentaciones"></div>
+                    <button type="button" id="btn-agregar-presentacion" class="btn btn-admin-outline mt-2">
+                      <i class="bi bi-plus-lg" aria-hidden="true"></i>
+                      Agregar presentación
+                    </button>
+                  </div>
+
+                  <div class="col-lg-5">
+                    <h3 class="admin-subtitulo-bloque">Publicación</h3>
+                    <div class="admin-check">
+                      <input class="form-check-input" type="checkbox" id="prod-activo" checked />
+                      <label class="form-check-label" for="prod-activo">Activo (visible en el catálogo)</label>
+                    </div>
+                    <div class="admin-check">
+                      <input class="form-check-input" type="checkbox" id="prod-destacado" />
+                      <label class="form-check-label" for="prod-destacado">Destacado (se muestra primero)</label>
+                    </div>
+                    <div class="mt-3 admin-campo-corto">
+                      <label class="form-label" for="prod-orden">Orden</label>
+                      <input class="form-control" type="number" id="prod-orden" min="0" step="1" inputmode="numeric" value="0" />
+                      <div class="form-text">Menor número aparece primero entre productos del mismo nivel.</div>
+                    </div>
+
+                    <h3 class="admin-subtitulo-bloque mt-4">Imágenes</h3>
+                    <p class="form-text mt-0">
+                      Máximo 6 por producto. Las nuevas se convierten a WebP (lado mayor 1200 px). La primera imagen es la
+                      principal. La imagen actual de prueba en SVG se conserva hasta que la quites.
+                    </p>
+                    <div id="imagenes-lista" class="admin-lista-imagenes"></div>
+                    <p id="imagenes-vacio" class="form-text">Aún no hay imágenes.</p>
+                    <label class="form-label mt-2" for="input-imagenes">Agregar imágenes (JPG, PNG o WebP)</label>
+                    <input class="form-control" type="file" id="input-imagenes" accept="image/jpeg,image/png,image/webp" multiple />
+                    <div id="imagenes-progreso" class="form-text" role="status" aria-live="polite"></div>
+                  </div>
+                </div>
+
+                <div class="admin-form-pie">
+                  <button type="button" class="btn btn-admin-ghost" id="btn-cancelar-form-2">Cancelar</button>
+                  <button type="submit" class="btn btn-admin-primary" id="btn-guardar-producto">
+                    <i class="bi bi-cloud-arrow-up" aria-hidden="true"></i>
+                    <span id="btn-guardar-texto">Guardar y publicar</span>
+                  </button>
+                </div>
+              </div>
+            </form>
+          </section>
+
+          <!-- Configuración -->
+          <section id="vista-configuracion" class="admin-vista" aria-labelledby="tab-configuracion" hidden>
+            <form id="form-config" novalidate>
+              <div class="admin-bloque">
+                <div class="admin-bloque-cabecera">
+                  <div>
+                    <h2>Tienda, WhatsApp y portada</h2>
+                    <p>Estos datos alimentan el hero, el pie, el SEO y todos los botones de WhatsApp de la tienda.</p>
+                  </div>
+                </div>
+
+                <div id="config-errores" class="admin-alerta admin-alerta-error" role="alert" tabindex="-1" hidden></div>
+
+                <div class="row g-4">
+                  <div class="col-lg-6">
+                    <h3 class="admin-subtitulo-bloque">Tienda y pedidos</h3>
+                    <div class="mb-3">
+                      <label class="form-label" for="cfg-nombre">Nombre de la tienda *</label>
+                      <input class="form-control" id="cfg-nombre" maxlength="60" autocomplete="off" required />
+                    </div>
+                    <div class="row g-3">
+                      <div class="col-md-6">
+                        <label class="form-label" for="cfg-whatsapp">WhatsApp para pedidos *</label>
+                        <input class="form-control" id="cfg-whatsapp" inputmode="tel" maxlength="20" autocomplete="off" required aria-describedby="cfg-whatsapp-ayuda" />
+                        <div class="form-text" id="cfg-whatsapp-ayuda">10 dígitos de México o 52 + 10 dígitos. Ej. 525630795302.</div>
+                      </div>
+                      <div class="col-md-6">
+                        <label class="form-label" for="cfg-horario">Horario</label>
+                        <input class="form-control" id="cfg-horario" maxlength="100" autocomplete="off" />
+                      </div>
+                    </div>
+                    <div class="mt-3">
+                      <label class="form-label" for="cfg-mensaje">Mensaje inicial de WhatsApp *</label>
+                      <textarea class="form-control" id="cfg-mensaje" rows="2" maxlength="300" required></textarea>
+                    </div>
+                    <div class="row g-3 mt-0">
+                      <div class="col-md-6">
+                        <label class="form-label" for="cfg-envios">Texto de envíos</label>
+                        <input class="form-control" id="cfg-envios" maxlength="100" autocomplete="off" />
+                      </div>
+                      <div class="col-md-6">
+                        <label class="form-label" for="cfg-pago">Texto de pago</label>
+                        <input class="form-control" id="cfg-pago" maxlength="100" autocomplete="off" />
+                      </div>
+                    </div>
+                    <div class="mt-3">
+                      <label class="form-label" for="cfg-pie">Texto del pie de página</label>
+                      <input class="form-control" id="cfg-pie" maxlength="160" autocomplete="off" />
+                    </div>
+                  </div>
+
+                  <div class="col-lg-6">
+                    <h3 class="admin-subtitulo-bloque">Hero (portada)</h3>
+                    <div class="mb-3">
+                      <label class="form-label" for="cfg-hero-etiqueta">Etiqueta superior *</label>
+                      <input class="form-control" id="cfg-hero-etiqueta" maxlength="80" autocomplete="off" required />
+                    </div>
+                    <div class="mb-3">
+                      <label class="form-label" for="cfg-hero-titulo">Título principal *</label>
+                      <input class="form-control" id="cfg-hero-titulo" maxlength="120" autocomplete="off" required />
+                    </div>
+                    <div class="mb-3">
+                      <label class="form-label" for="cfg-hero-subtitulo">Subtítulo *</label>
+                      <textarea class="form-control" id="cfg-hero-subtitulo" rows="3" maxlength="320" required></textarea>
+                    </div>
+
+                    <h3 class="admin-subtitulo-bloque mt-4">SEO</h3>
+                    <div class="mb-3">
+                      <label class="form-label" for="cfg-seo-titulo">Título de la pestaña *</label>
+                      <input class="form-control" id="cfg-seo-titulo" maxlength="70" autocomplete="off" required />
+                    </div>
+                    <div class="mb-3">
+                      <label class="form-label" for="cfg-seo-descripcion">Meta descripción *</label>
+                      <textarea class="form-control" id="cfg-seo-descripcion" rows="2" maxlength="160" required></textarea>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="admin-form-pie">
+                  <button type="submit" class="btn btn-admin-primary" id="btn-guardar-config">
+                    <i class="bi bi-cloud-arrow-up" aria-hidden="true"></i>
+                    <span id="btn-guardar-config-texto">Guardar configuración</span>
+                  </button>
+                </div>
+              </div>
+            </form>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <!-- Modal de confirmación para eliminar -->
+    <div class="modal fade" id="modal-eliminar" tabindex="-1" aria-labelledby="modal-eliminar-titulo" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content admin-modal">
+          <div class="modal-header border-0">
+            <h2 class="modal-title fs-5" id="modal-eliminar-titulo">Eliminar producto</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+          </div>
+          <div class="modal-body">
+            <p>¿Seguro que quieres eliminar <strong id="eliminar-nombre"></strong>?</p>
+            <p class="mb-0">
+              Se borrarán la carpeta <code id="eliminar-ruta"></code> y sus imágenes. Esta acción no se puede deshacer.
+            </p>
+          </div>
+          <div class="modal-footer border-0">
+            <button type="button" class="btn btn-admin-ghost" data-bs-dismiss="modal">Cancelar</button>
+            <button type="button" class="btn btn-admin-danger" id="btn-confirmar-eliminar">
+              <i class="bi bi-trash" aria-hidden="true"></i>
+              <span id="btn-confirmar-eliminar-texto">Eliminar producto</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Plantillas -->
+    <template id="tpl-presentacion">
+      <div class="admin-presentacion">
+        <div class="row g-2 align-items-end">
+          <div class="col-12 col-md-5">
+            <label class="form-label">Nombre de la presentación *</label>
+            <input class="form-control" data-campo="nombre" maxlength="80" autocomplete="off" required />
+          </div>
+          <div class="col-6 col-md-3">
+            <label class="form-label">Precio MXN *</label>
+            <input class="form-control" data-campo="precio" type="number" min="1" step="1" inputmode="numeric" required />
+          </div>
+          <div class="col-6 col-md-3">
+            <label class="form-label">Precio anterior</label>
+            <input class="form-control" data-campo="comparativo" type="number" min="1" step="1" inputmode="numeric" />
+          </div>
+          <div class="col-12 col-md-1 d-flex justify-content-md-end">
+            <button type="button" class="btn btn-admin-icono" data-accion="quitar-presentacion" title="Quitar presentación">
+              <i class="bi bi-trash" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </template>
+
+    <template id="tpl-imagen">
+      <div class="admin-imagen">
+        <img alt="" loading="lazy" />
+        <div class="admin-imagen-datos">
+          <label class="form-label">Texto alternativo *</label>
+          <input class="form-control form-control-sm" data-campo="alt" maxlength="160" autocomplete="off" />
+          <p class="admin-imagen-meta"></p>
+        </div>
+        <button type="button" class="btn btn-admin-icono" data-accion="quitar-imagen" title="Quitar imagen">
+          <i class="bi bi-x-lg" aria-hidden="true"></i>
+        </button>
+      </div>
+    </template>
+
+    <script src="../assets/vendor/bootstrap/bootstrap.bundle.min.js" defer></script>
+    <script type="module" src="../assets/js/admin/app.js"></script>
+  </body>
+</html>

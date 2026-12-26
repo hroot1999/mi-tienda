@@ -5,9 +5,9 @@
  */
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
-import { extname, join, normalize, resolve, sep } from "node:path";
-import { dirname } from "node:path";
+import { dirname, extname, join, normalize, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { manejarApiAdminLocal } from "./lib/admin-local.mjs";
 
 const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const PUERTO = Number(process.env.PORT) || 4173;
@@ -32,8 +32,27 @@ const TIPOS = {
 const servidor = createServer(async (req, res) => {
   try {
     const url = new URL(req.url ?? "/", `http://localhost:${PUERTO}`);
+
+    if (url.pathname.startsWith("/api/admin/")) {
+      await manejarApiAdminLocal(req, res, url);
+      return;
+    }
+
     let rutaRelativa = decodeURIComponent(url.pathname);
     if (rutaRelativa.endsWith("/")) rutaRelativa += "index.html";
+
+    // Nunca exponer metadatos de Git ni dependencias en el servidor de desarrollo.
+    if (
+      rutaRelativa === "/.git" ||
+      rutaRelativa.startsWith("/.git/") ||
+      rutaRelativa.startsWith("/node_modules/") ||
+      rutaRelativa === "/node_modules"
+    ) {
+      res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
+      res.end("No encontrado");
+      return;
+    }
+
     const ruta = normalize(join(RAIZ, rutaRelativa));
     if (ruta !== RAIZ && !ruta.startsWith(RAIZ + sep)) {
       res.writeHead(403, { "Content-Type": "text/plain; charset=utf-8" });

@@ -40,7 +40,7 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html .nojekyll _site/
-          cp -r assets data productos _site/
+          cp -r admin assets data productos _site/
 
       - name: Configurar GitHub Pages
         uses: actions/configure-pages@v5
