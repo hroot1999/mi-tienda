@@ -1,0 +1,28 @@
+{
+  "version_esquema": "1.0",
+  "slug": "5x-tinte-jengibre-shampo-quitacanas",
+  "nombre": "Tinte de jengibre en shampoo · 5 sobres",
+  "categoria": "Cuidado capilar",
+  "descripcion_corta": "Producto de prueba para validar el catálogo. Pack de 5 sobres de 30 g.",
+  "descripcion": "Este es un producto de demostración del catálogo. Sirve para probar la home, el panel de administración y la publicación. Reemplázalo o elimínalo cuando cargues tus productos reales. Presentación de prueba: pack de 5 sobres de 30 g cada uno.",
+  "moneda": "MXN",
+  "presentaciones": [
+    {
+      "id": "pack-5",
+      "nombre": "Pack de 5 sobres (30 g c/u)",
+      "precio": 150,
+      "precio_comparativo": null
+    }
+  ],
+  "imagenes": [
+    {
+      "archivo": "01-imagen-prueba.svg",
+      "alt": "Ilustración de prueba del tinte de jengibre en shampoo"
+    }
+  ],
+  "etiquetas": ["Producto de prueba", "Sin amoníaco"],
+  "destacado": true,
+  "activo": true,
+  "orden": 1,
+  "actualizado_en": "2026-12-26T12:00:00.000Z"
+}

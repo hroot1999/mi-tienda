@@ -1,67 +1,434 @@
 <!doctype html>
 <html lang="es-MX">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Pedido Contra Entrega</title>
-  <style>
-    body { font-family: system-ui, sans-serif; max-width: 520px; margin: 24px auto; padding: 0 16px; background: #f6f7f9; color: #111; }
-    .card { background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 4px 16px rgba(0,0,0,.06); }
-    label { display: block; font-size: 14px; font-weight: 600; margin-top: 12px; }
-    input, select, textarea { width: 100%; box-sizing: border-box; padding: 10px; margin-top: 6px; border: 1px solid #d0d5dd; border-radius: 8px; font-size: 15px; }
-    button { width: 100%; margin-top: 18px; padding: 14px; border: 0; border-radius: 10px; background: #16a34a; color: #fff; font-size: 16px; font-weight: 700; cursor: pointer; }
-    .badge { font-size: 12px; color: #166534; background: #dcfce7; display: inline-block; padding: 4px 10px; border-radius: 999px; font-weight: 600; }
-  </style>
-</head>
-<body>
-  <div class="card">
-    <span class="badge">Recibe en casa y paga al recibir</span>
-    <h1 style="margin:10px 0 4px; font-size:22px;">Pasta Limpiadora de Tenis 260g</h1>
-    <p style="margin:0 0 12px; color:#555; font-size:14px;">Envío a todo México · Confirmamos por WhatsApp antes de despachar.</p>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mi Tienda | Compra segura y paga al recibir</title>
+    <meta
+      name="description"
+      content="Catálogo con pago contra entrega en México. Confirma tu pedido por WhatsApp y paga al recibir."
+    />
+    <meta name="theme-color" content="#0b2f1e" />
+    <meta name="robots" content="index, follow" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
+    />
+    <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
+    <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body class="pagina-inicio">
+    <a class="skip-link" href="#catalogo">Saltar al catálogo</a>
 
-    <form id="codForm">
-      <label>Elige tu paquete</label>
-      <select id="pack">
-        <option value="1 unidad ($349 MXN)">1 unidad — $349 MXN</option>
-        <option value="Pack 2x ($499 MXN)">Pack 2x — $499 MXN (Más pedido)</option>
-      </select>
+    <header>
+      <nav class="navbar navbar-expand-lg tc-navbar sticky-top" aria-label="Navegación principal">
+        <div class="container">
+          <a class="navbar-brand tc-marca" href="index.html">
+            <span class="tc-marca-icono" aria-hidden="true"><i class="bi bi-bag-heart-fill"></i></span>
+            <span data-cfg="tienda.nombre">Mi Tienda</span>
+          </a>
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#menuPrincipal"
+            aria-controls="menuPrincipal"
+            aria-expanded="false"
+            aria-label="Abrir menú de navegación"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="menuPrincipal">
+            <ul class="navbar-nav mx-auto my-3 my-lg-0">
+              <li class="nav-item"><a class="nav-link" href="#catalogo">Catálogo</a></li>
+              <li class="nav-item"><a class="nav-link" href="#como-funciona">Cómo funciona</a></li>
+              <li class="nav-item"><a class="nav-link" href="#preguntas">Preguntas frecuentes</a></li>
+            </ul>
+            <a
+              class="btn btn-wa-nav"
+              data-wa
+              data-wa-mensaje="Hola, quiero hacer un pedido contra entrega."
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              hidden
+            >
+              <i class="bi bi-whatsapp" aria-hidden="true"></i>
+              Pedir por WhatsApp
+            </a>
+          </div>
+        </div>
+      </nav>
+    </header>
 
-      <label>Nombre completo</label>
-      <input id="nombre" required placeholder="Ej. Mariana López" />
+    <main id="contenido">
+      <noscript>
+        <div class="aviso-noscript container">
+          Activa JavaScript en tu navegador para ver el catálogo y los enlaces de WhatsApp.
+        </div>
+      </noscript>
 
-      <label>Código postal y colonia</label>
-      <input id="cpColonia" required placeholder="Ej. 54769, Villas de las haciendas" />
+      <!-- Hero -->
+      <section class="hero" aria-labelledby="hero-titulo">
+        <div class="container position-relative">
+          <div class="row align-items-center g-4 g-lg-5">
+            <div class="col-lg-7">
+              <p class="hero-etiqueta">
+                <i class="bi bi-shield-check" aria-hidden="true"></i>
+                <span id="hero-etiqueta">Compra segura · Paga al recibir</span>
+              </p>
+              <h1 id="hero-titulo" class="hero-titulo">
+                Compra hoy y paga cuando recibas en tu puerta
+              </h1>
+              <p id="hero-subtitulo" class="hero-subtitulo">
+                Elige tus productos, confirma tu pedido por WhatsApp y paga en efectivo al recibir. Sin pagos por
+                adelantado.
+              </p>
+              <div class="hero-acciones">
+                <a class="btn btn-hero-primario btn-lg" href="#catalogo">
+                  <i class="bi bi-bag" aria-hidden="true"></i>
+                  Ver catálogo
+                </a>
+                <a
+                  class="btn btn-hero-secundario btn-lg"
+                  data-wa
+                  data-wa-mensaje="Hola, tengo una duda antes de hacer mi pedido."
+                  href="#"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  hidden
+                >
+                  <i class="bi bi-whatsapp" aria-hidden="true"></i>
+                  Escribir por WhatsApp
+                </a>
+              </div>
+              <ul class="hero-puntos list-unstyled">
+                <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i> <span data-cfg="tienda.pago">Pago contra entrega</span></li>
+                <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i> <span data-cfg="tienda.envios">Envíos a todo México</span></li>
+                <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i> Confirmación por WhatsApp</li>
+              </ul>
+            </div>
+            <div class="col-lg-5">
+              <aside class="hero-panel" aria-labelledby="panel-titulo">
+                <p class="hero-panel-eyebrow">Así de simple</p>
+                <h2 id="panel-titulo" class="hero-panel-titulo">Tu compra, paso a paso</h2>
+                <ol class="hero-panel-pasos list-unstyled">
+                  <li>
+                    <span class="hero-panel-numero" aria-hidden="true">1</span>
+                    <div>
+                      <h3 class="hero-panel-paso-titulo">Eliges tu producto</h3>
+                      <p class="hero-panel-paso-texto">Sin registro, sin tarjeta y sin pagos por adelantado.</p>
+                    </div>
+                  </li>
+                  <li>
+                    <span class="hero-panel-numero" aria-hidden="true">2</span>
+                    <div>
+                      <h3 class="hero-panel-paso-titulo">Confirmas por WhatsApp</h3>
+                      <p class="hero-panel-paso-texto">Te compartimos disponibilidad, envío y datos de entrega.</p>
+                    </div>
+                  </li>
+                  <li>
+                    <span class="hero-panel-numero" aria-hidden="true">3</span>
+                    <div>
+                      <h3 class="hero-panel-paso-titulo">Pagas al recibir</h3>
+                      <p class="hero-panel-paso-texto">En efectivo, cuando tu pedido llegue a tu puerta.</p>
+                    </div>
+                  </li>
+                </ol>
+                <p class="hero-panel-nota">
+                  <i class="bi bi-lock-fill" aria-hidden="true"></i>
+                  Pago contra entrega · Sin pagos por adelantado
+                </p>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </section>
 
-      <label>Calle, número y referencias</label>
-      <textarea id="direccion" rows="3" required placeholder="Calle, # ext/int, color de fachada o entre calles"></textarea>
+      <!-- Beneficios -->
+      <section class="beneficios" aria-label="Beneficios de comprar con nosotros">
+        <div class="container">
+          <div class="row g-3 g-lg-4">
+            <div class="col-12 col-sm-6 col-lg-3">
+              <div class="beneficio">
+                <span class="beneficio-icono" aria-hidden="true"><i class="bi bi-cash-coin"></i></span>
+                <div>
+                  <h2 class="beneficio-titulo">Pago contra entrega</h2>
+                  <p class="beneficio-texto">Pagas en efectivo cuando recibes tu pedido.</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-3">
+              <div class="beneficio">
+                <span class="beneficio-icono" aria-hidden="true"><i class="bi bi-truck"></i></span>
+                <div>
+                  <h2 class="beneficio-titulo" data-cfg="tienda.envios">Envíos a todo México</h2>
+                  <p class="beneficio-texto">Te confirmamos tiempos y costo según tu código postal.</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-3">
+              <div class="beneficio">
+                <span class="beneficio-icono" aria-hidden="true"><i class="bi bi-whatsapp"></i></span>
+                <div>
+                  <h2 class="beneficio-titulo">Atención por WhatsApp</h2>
+                  <p class="beneficio-texto">Hablas con una persona antes y durante tu pedido.</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-3">
+              <div class="beneficio">
+                <span class="beneficio-icono" aria-hidden="true"><i class="bi bi-shield-check"></i></span>
+                <div>
+                  <h2 class="beneficio-titulo">Compra segura</h2>
+                  <p class="beneficio-texto">Revisa tu pedido antes de pagar.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-      <button type="submit">Confirmar pedido por WhatsApp</button>
-    </form>
-  </div>
+      <!-- Catálogo -->
+      <section class="seccion-catalogo" id="catalogo" aria-labelledby="catalogo-titulo">
+        <div class="container">
+          <div class="catalogo-encabezado">
+            <div>
+              <p class="eyebrow">Catálogo</p>
+              <h2 id="catalogo-titulo" class="titulo-seccion">Elige lo que necesitas hoy</h2>
+              <p class="subtitulo-seccion">
+                Precios en pesos mexicanos. Pulsa «Pedir por WhatsApp» y te ayudamos a confirmar tu pedido.
+              </p>
+            </div>
+            <p id="catalogo-conteo" class="catalogo-conteo" aria-live="polite"></p>
+          </div>
 
-  <script>
-    const WHATSAPP_PHONE = "+525630795302"; // Cambia por tu número
-    document.getElementById("codForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const producto = "Pasta Limpiadora de Tenis 260g";
-      const pack = document.getElementById("pack").value;
-      const nombre = document.getElementById("nombre").value.trim();
-      const cpColonia = document.getElementById("cpColonia").value.trim();
-      const direccion = document.getElementById("direccion").value.trim();
+          <div
+            id="catalogo-filtros"
+            class="catalogo-filtros"
+            role="group"
+            aria-label="Filtrar productos por categoría"
+            hidden
+          ></div>
 
-      const msg = [
-        "Hola, quiero confirmar mi pedido CONTRA ENTREGA:",
-        `• Producto: ${producto}`,
-        `• Paquete: ${pack}`,
-        `• Nombre: ${nombre}`,
-        `• CP / Colonia: ${cpColonia}`,
-        `• Dirección: ${direccion}`,
-        "• Pago: Efectivo al recibir en puerta"
-      ].join("\n");
+          <div id="catalogo-estado" class="catalogo-estado" aria-live="polite">
+            <div class="estado-caja estado-cargando">
+              <div class="spinner-border" role="status" aria-label="Cargando catálogo"></div>
+              <p class="estado-titulo">Cargando catálogo…</p>
+            </div>
+          </div>
 
-      const url = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(msg)}`;
-      window.open(url, "_blank", "noopener,noreferrer");
-    });
-  </script>
-</body>
+          <div
+            id="catalogo-grid"
+            class="row g-4 row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4"
+            hidden
+          ></div>
+        </div>
+      </section>
+
+      <!-- Cómo funciona -->
+      <section class="seccion-pasos" id="como-funciona" aria-labelledby="pasos-titulo">
+        <div class="container">
+          <div class="encabezado-centrado">
+            <p class="eyebrow">Cómo funciona</p>
+            <h2 id="pasos-titulo" class="titulo-seccion">Tres pasos, cero complicaciones</h2>
+            <p class="subtitulo-seccion">Comprar en línea no tiene por qué ser un riesgo. Así lo hacemos fácil:</p>
+          </div>
+          <div class="row g-4">
+            <div class="col-md-4">
+              <div class="paso-card">
+                <span class="paso-numero" aria-hidden="true">1</span>
+                <h3 class="paso-titulo">Elige tu producto</h3>
+                <p class="paso-texto">
+                  Explora el catálogo y pulsa «Pedir por WhatsApp» en el producto que quieras. Se abrirá un chat con
+                  tu mensaje listo.
+                </p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="paso-card">
+                <span class="paso-numero" aria-hidden="true">2</span>
+                <h3 class="paso-titulo">Confirma tu pedido</h3>
+                <p class="paso-texto">
+                  Compártenos tu nombre, dirección y código postal. Te confirmamos disponibilidad, costo de envío y
+                  fecha de entrega.
+                </p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="paso-card">
+                <span class="paso-numero" aria-hidden="true">3</span>
+                <h3 class="paso-titulo">Recibe y paga al recibir</h3>
+                <p class="paso-texto">
+                  Prepara el efectivo. Pagas cuando tu pedido llegue a tu puerta, sin cargos por adelantado.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Preguntas frecuentes -->
+      <section class="seccion-preguntas" id="preguntas" aria-labelledby="preguntas-titulo">
+        <div class="container">
+          <div class="row justify-content-center">
+            <div class="col-lg-9 col-xl-8">
+              <div class="encabezado-centrado">
+                <p class="eyebrow">Preguntas frecuentes</p>
+                <h2 id="preguntas-titulo" class="titulo-seccion">Lo que suelen preguntarnos</h2>
+              </div>
+              <div class="accordion" id="faqPreguntas">
+                <div class="accordion-item">
+                  <h3 class="accordion-header">
+                    <button
+                      class="accordion-button"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#faqPago"
+                      aria-expanded="true"
+                      aria-controls="faqPago"
+                    >
+                      ¿Cómo pago mi pedido?
+                    </button>
+                  </h3>
+                  <div id="faqPago" class="accordion-collapse collapse show" data-bs-parent="#faqPreguntas">
+                    <div class="accordion-body">
+                      Pagas contra entrega: en efectivo, cuando recibes tu pedido en la puerta de tu casa. No pedimos
+                      pagos por adelantado.
+                    </div>
+                  </div>
+                </div>
+                <div class="accordion-item">
+                  <h3 class="accordion-header">
+                    <button
+                      class="accordion-button collapsed"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#faqEnvio"
+                      aria-expanded="false"
+                      aria-controls="faqEnvio"
+                    >
+                      ¿Hacen envíos a todo México?
+                    </button>
+                  </h3>
+                  <div id="faqEnvio" class="accordion-collapse collapse" data-bs-parent="#faqPreguntas">
+                    <div class="accordion-body">
+                      Sí. Al confirmar tu pedido por WhatsApp te compartimos tiempos, costo de envío y cobertura según
+                      tu código postal.
+                    </div>
+                  </div>
+                </div>
+                <div class="accordion-item">
+                  <h3 class="accordion-header">
+                    <button
+                      class="accordion-button collapsed"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#faqConfirmar"
+                      aria-expanded="false"
+                      aria-controls="faqConfirmar"
+                    >
+                      ¿Cómo confirmo mi pedido?
+                    </button>
+                  </h3>
+                  <div id="faqConfirmar" class="accordion-collapse collapse" data-bs-parent="#faqPreguntas">
+                    <div class="accordion-body">
+                      Pulsa «Pedir por WhatsApp» en el producto que te interesa. El chat se abrirá con tu mensaje
+                      listo; ahí nos compartes tu nombre, dirección, código postal y referencias de entrega para
+                      confirmar tu pedido.
+                    </div>
+                  </div>
+                </div>
+                <div class="accordion-item">
+                  <h3 class="accordion-header">
+                    <button
+                      class="accordion-button collapsed"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#faqPresentaciones"
+                      aria-expanded="false"
+                      aria-controls="faqPresentaciones"
+                    >
+                      ¿Puedo pedir más de una presentación?
+                    </button>
+                  </h3>
+                  <div id="faqPresentaciones" class="accordion-collapse collapse" data-bs-parent="#faqPreguntas">
+                    <div class="accordion-body">
+                      Sí. Algunos productos tienen varias presentaciones o paquetes. Escríbenos por WhatsApp y con
+                      gusto te armamos la combinación que necesitas.
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="tc-footer">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-5">
+            <a class="tc-footer-marca" href="index.html">
+              <span class="tc-marca-icono" aria-hidden="true"><i class="bi bi-bag-heart-fill"></i></span>
+              <span data-cfg="tienda.nombre">Mi Tienda</span>
+            </a>
+            <p class="tc-footer-texto" data-cfg="pie.texto">
+              Compra segura · Paga al recibir · Confirmación por WhatsApp
+            </p>
+          </div>
+          <div class="col-6 col-lg-3">
+            <h2 class="tc-footer-titulo">Catálogo</h2>
+            <ul class="list-unstyled tc-footer-lista">
+              <li><a href="#catalogo">Ver productos</a></li>
+              <li><a href="#como-funciona">Cómo funciona</a></li>
+              <li><a href="#preguntas">Preguntas frecuentes</a></li>
+            </ul>
+          </div>
+          <div class="col-6 col-lg-4">
+            <h2 class="tc-footer-titulo">Contacto</h2>
+            <ul class="list-unstyled tc-footer-lista">
+              <li>
+                <a
+                  data-wa
+                  data-wa-mensaje="Hola, quiero hacer un pedido contra entrega."
+                  href="#"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  hidden
+                >
+                  <i class="bi bi-whatsapp" aria-hidden="true"></i>
+                  <span data-cfg="tienda.whatsapp">+52 563 079 5302</span>
+                </a>
+              </li>
+              <li><i class="bi bi-clock" aria-hidden="true"></i> <span data-cfg="tienda.horario">Lunes a sábado · 9:00 a 19:00 h</span></li>
+              <li><i class="bi bi-truck" aria-hidden="true"></i> <span data-cfg="tienda.envios">Envíos a todo México</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="tc-footer-inferior">
+          <p>© <span data-anio>2026</span> <span data-cfg="tienda.nombre">Mi Tienda</span>. Precios en pesos mexicanos (MXN).</p>
+        </div>
+      </div>
+    </footer>
+
+    <a
+      class="btn-wa-flotante"
+      data-wa
+      data-wa-mensaje="Hola, quiero hacer un pedido contra entrega."
+      href="#"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Escríbenos por WhatsApp"
+      hidden
+    >
+      <i class="bi bi-whatsapp" aria-hidden="true"></i>
+    </a>
+
+    <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js" defer></script>
+    <script type="module" src="assets/js/catalogo.js"></script>
+  </body>
 </html>

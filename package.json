@@ -1,0 +1,18 @@
+{
+  "name": "catalogo-tienda-online",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Catálogo estático COD para México (Dropi.mx) con cierre por WhatsApp.",
+  "type": "module",
+  "scripts": {
+    "vendor": "node scripts/vendor.mjs",
+    "validate": "node scripts/validar-datos.mjs",
+    "build": "node scripts/build-productos.mjs",
+    "serve": "node scripts/serve.mjs",
+    "check": "npm run validate && npm run build"
+  },
+  "devDependencies": {
+    "bootstrap": "5.3.9",
+    "bootstrap-icons": "1.13.2"
+  }
+}

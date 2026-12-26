@@ -1,0 +1,22 @@
+# Dependencias locales (solo se versiona lo copiado a assets/vendor)
+node_modules/
+
+# Índice generado por scripts/build-productos.mjs y por GitHub Actions
+data/productos.json
+
+# Sistema / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.env
+.env.*
+.vscode/
+.idea/
+
+# Documentos o respaldos temporales
+*.tmp
+*.bak
+
+# Artefacto de compilación local / Pages
+_site/

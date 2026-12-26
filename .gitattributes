@@ -1,0 +1,9 @@
+# Normaliza finales de línea para el sitio web
+* text=auto eol=lf
+*.ico binary
+*.webp binary
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.woff binary
+*.woff2 binary

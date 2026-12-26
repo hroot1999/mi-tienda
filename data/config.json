@@ -1,0 +1,24 @@
+{
+  "version_esquema": "1.0",
+  "tienda": {
+    "nombre": "Mi Tienda",
+    "moneda": "MXN",
+    "whatsapp": "525630795302",
+    "whatsapp_mensaje": "Hola, quiero hacer un pedido contra entrega.",
+    "horario": "Lunes a sábado · 9:00 a 19:00 h",
+    "envios": "Envíos a todo México",
+    "pago": "Pago contra entrega"
+  },
+  "hero": {
+    "etiqueta": "Compra segura · Paga al recibir",
+    "titulo": "Compra hoy y paga cuando recibas en tu puerta",
+    "subtitulo": "Elige tus productos, confirma tu pedido por WhatsApp y paga en efectivo al recibir. Sin pagos por adelantado."
+  },
+  "seo": {
+    "titulo": "Mi Tienda | Compra segura y paga al recibir",
+    "descripcion": "Catálogo con pago contra entrega en México. Confirma tu pedido por WhatsApp y paga al recibir."
+  },
+  "pie": {
+    "texto": "Compra segura · Paga al recibir · Confirmación por WhatsApp"
+  }
+}

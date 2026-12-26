@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-labelledby="titulo desc">
+  <title id="titulo">Imagen de prueba</title>
+  <desc id="desc">Ilustración de demostración para el producto de prueba del catálogo.</desc>
+  <defs>
+    <linearGradient id="fondo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eaf4ee"/>
+      <stop offset="1" stop-color="#f7f1e3"/>
+    </linearGradient>
+    <linearGradient id="sobre" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1f7a4d"/>
+      <stop offset="1" stop-color="#0d3b25"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#fondo)"/>
+  <circle cx="640" cy="140" r="150" fill="#f2b544" opacity=".22"/>
+  <circle cx="130" cy="690" r="190" fill="#15603b" opacity=".10"/>
+  <g transform="translate(250 180) rotate(-7 150 220)">
+    <rect width="300" height="440" rx="28" fill="url(#sobre)"/>
+    <rect x="26" y="26" width="248" height="388" rx="18" fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="3"/>
+    <rect x="120" y="0" width="60" height="18" rx="6" fill="#f2b544"/>
+    <circle cx="150" cy="160" r="66" fill="#f7f1e3"/>
+    <path d="M150 104c34 0 62 26 62 58 0 38-30 66-62 92-32-26-62-54-62-92 0-32 28-58 62-58z" fill="#d9822b"/>
+    <path d="M150 120v134M124 152c14 6 38 6 52 0M118 184c18 8 46 8 64 0" fill="none" stroke="#f7d9b0" stroke-width="6" stroke-linecap="round"/>
+    <text x="150" y="314" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="1.2">TINTE DE JENGIBRE</text>
+    <text x="150" y="350" text-anchor="middle" fill="#cfe6d8" font-family="Segoe UI, Arial, sans-serif" font-size="17">SHAMPOO · 30 g</text>
+  </g>
+  <g font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">
+    <rect x="250" y="666" width="300" height="44" rx="22" fill="#0d3b25"/>
+    <text x="400" y="694" fill="#ffffff" font-size="17" font-weight="700" letter-spacing="1.5">IMAGEN DE PRUEBA</text>
+    <text x="400" y="740" fill="#516057" font-size="16">Reemplázala desde el panel de administración</text>
+  </g>
+</svg>
