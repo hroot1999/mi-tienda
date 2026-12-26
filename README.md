@@ -8,7 +8,7 @@ Sitio estático para catálogo con **pago contra entrega (COD)** y cierre por **
 - **Fase 1 · Home pública:** completada. `index.html` en español (`es-MX`), catálogo dinámico desde `data/productos.json`, diseño propio y Bootstrap 5.3 local (sin CDN).
 - **Fase 2 · Panel admin:** completada. `admin/` estático con CRUD de productos, imágenes WebP y configuración. En local guarda directo en el proyecto; en GitHub Pages publica con un PAT fine-grained usando la Git Data API.
 - **Fase 3 · Detalle, carrito y checkout COD:** completada. `producto.html` muestra la ficha del producto, carrito persistente con vista previa lateral y formulario COD validado que cierra el pedido por WhatsApp.
-- **Fase 4 · QA y migración a GitHub:** QA local (pruebas negativas, accesibilidad básica y simulación de publicación en subruta) y SEO completados. Migración al repositorio `hroot1999/mi-tienda`: pendiente de confirmar push y activación de Pages; prueba del PAT en vivo pendiente.
+- **Fase 4 · QA y migración a GitHub:** completada. QA local (pruebas negativas, accesibilidad básica y simulación de publicación en subruta), SEO y publicación en `https://hroot1999.github.io/mi-tienda/` con el workflow de Pages activo. Pendiente la prueba en vivo del PAT con el panel.
 
 El catálogo incluye un **producto de prueba** (`productos/5x-tinte-jengibre-shampo-quitacanas/`) con imagen SVG de demostración. Se reemplazará o eliminará desde el panel cuando esté listo.
 

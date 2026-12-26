@@ -3,10 +3,10 @@
 ## Metadatos de memoria
 - Última actualización: 2026-12-26
 - Presupuesto de líneas: <= 200 (si llega a ~185-200, pedir compactación antes de escribir)
-- Fase activa: Fase 4 — QA local y SEO hechos; falta migración a GitHub y prueba en vivo del PAT (Fases 0, 1, 2 y 3 completadas)
+- Fase activa: Fase 4 — QA, SEO y migración a GitHub completados; pendiente prueba en vivo del PAT (Fases 0, 1, 2 y 3 completadas)
 
 ## Contexto y fuentes
-- Repo GitHub: `hroot1999/mi-tienda` (catálogo estático; aún sin remoto)
+- Repo GitHub: `hroot1999/mi-tienda` con `origin` apuntando a `https://github.com/hroot1999/mi-tienda.git`; `main` publicado y Pages activo en `https://hroot1999.github.io/mi-tienda/`
 - Repo local: `C:\Users\DELL\Downloads\droppi\page`, rama `main`; identidad local provisional `Desarrollo Local <local@localhost>`
 - Git for Windows 2.56.1 instalado con winget; Node 26 / npm 11 / Python 3.14 disponibles
 - Plantillas base: `respaldo/plantillas/homepage` y `respaldo/plantillas/item` (no se publican)
@@ -27,7 +27,7 @@
 - Carrito en `localStorage` clave `tc_carrito_v1`: solo `{slug, presentacionId, cantidad}` (máx. 30 líneas, 99 uds.); nombres/precios/importes se resuelven contra `data/productos.json` y se podan líneas inválidas. Carrito lateral offcanvas + checkout COD en `producto.html`; envío abre `wa.me` (`noopener noreferrer`), vacía carrito, limpia el formulario y muestra panel de éxito. Sin costo de envío inventado (se confirma por WhatsApp).
 - `producto.html?slug=<slug>` muestra el detalle; `?carrito=1` sin slug usa el primer producto del índice para abrir el carrito desde la home. Tarjetas de la home enlazan al detalle y conservan botón de WhatsApp.
 - SEO: `index.html` y `producto.html` con canonical/OG/Twitter absolutos a `https://hroot1999.github.io/mi-tienda/`; `assets/img/og-portada.png` (1200×630); `robots.txt` excluye `/admin/` y el workflow lo copia. El detalle actualiza por JS title/description/canonical/og:url/og:image (absoluta del producto); estados de error o no encontrado usan `noindex, follow`.
-- Todo se desarrolla en local; migración a GitHub al finalizar.
+- Migración a GitHub completada (2026-12-26): `main` publicado en `hroot1999/mi-tienda`; Pages sirve `index.html`, `producto.html`, `admin/`, `assets/`, `data/`, `productos/`, `robots.txt` (no expone `respaldo/`, `scripts/`, `docs/` ni `MEMORIA.MD`).
 
 ## Hecho (2026-12-26)
 - [x] Fase 0: estructura, respaldo, `.gitignore`, `.gitattributes`, `.nojekyll`, README, workflow de Pages.
@@ -42,13 +42,13 @@
 - [x] Pruebas Fase 4 local: negativas y catálogo simulado 93/93 (multi-presentación, galería, relacionados, filtros, carrito obsoleto/corrupto, «99+», catálogo vacío, fallos 503 de JSON/config, WhatsApp inválido); simulación de Pages en subruta 19/19; 50 referencias revisadas sin roturas; regresión completa (unidad, admin API/UI/GitHub, home, producto 144/144, `npm run check`) OK.
 
 ## Pendientes / próximos pasos
-- [ ] Fase 4 migración: sin `gh` CLI, sin `GITHUB_TOKEN`/`GH_TOKEN` y sin remoto configurado; requiere URL del repo `hroot1999/mi-tienda`, push de `main`, Pages Source = GitHub Actions y prueba en vivo del PAT.
-- [ ] Antes de publicar: revisar identidad git local provisional (`Desarrollo Local <local@localhost>`).
-- [ ] Recomendado tras migrar: probar el panel real en Pages con un PAT fine-grained de prueba.
+- [x] Fase 4 migración (2026-12-26): `origin` configurado, `main` fusionado con el `README.md` inicial del remoto (sin `--force`) y publicado; workflow de Pages en verde; rutas públicas `/`, `/producto.html?slug=...`, `/data/productos.json`, `/data/config.json`, `/robots.txt`, `/admin/` y `/assets/img/og-portada.png` verificadas (HTTP 200).
+- [ ] Identidad git local sigue siendo provisional (`Desarrollo Local <local@localhost>`); revisar antes de compartir el historial.
+- [ ] Recomendado: probar el panel real en Pages (`/admin/`) con un PAT fine-grained de prueba (Contents: Read & Write sobre `hroot1999/mi-tienda`).
 
 ## Bitácora breve
 - 2026-12-26: Fase 0 + Fase 1 completadas; fijadas decisiones de admin con PAT, índice/Pages por Action, Bootstrap local y WhatsApp inicial.
 - 2026-12-26: Definido rol experto, gobernanza de `AGENTS.md` y tope de 200 líneas en `MEMORIA.md`.
 - 2026-12-26: Fase 2 completada y probada en local y contra mock de GitHub; commit de cierre en `main`.
 - 2026-12-26: Fase 3 completada y probada (unidad, Chrome headless escritorio/móvil); commit de cierre en `main`.
-- 2026-12-26: Fase 4 local (SEO y QA negativa) completada; migración a GitHub pendiente de credenciales/URL.
+- 2026-12-26: Fase 4 completada: SEO y QA local; migración a `hroot1999/mi-tienda` con merge del README remoto, push de `main`, Pages desplegado y rutas públicas verificadas.
