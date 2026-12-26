@@ -1,10 +1,10 @@
 {
   "version_esquema": "1.0",
   "slug": "5x-tinte-jengibre-shampo-quitacanas",
-  "nombre": "Tinte de jengibre en shampoo · 5 sobres",
+  "nombre": "Shampoo Tinte Jengibre Quitacanas Pack 5 Sobres 30g",
   "categoria": "Cuidado capilar",
   "descripcion_corta": "Producto de prueba para validar el catálogo. Pack de 5 sobres de 30 g.",
-  "descripcion": "Este es un producto de demostración del catálogo. Sirve para probar la home, el panel de administración y la publicación. Reemplázalo o elimínalo cuando cargues tus productos reales. Presentación de prueba: pack de 5 sobres de 30 g cada uno.",
+  "descripcion": "Olvídate de pasar horas en el salón o aguantar olores fuertes. Cubre canas en casa en una sola ducha con acabado negro natural y fórmula sin amoníaco (con extracto de jengibre, aceite de oliva y botánicos).\n\n¿Qué incluye?\n5 sobres de 30 g (rendimiento según largo y grosor del cabello)\n\nAplicación práctica con guantes (15 min de masaje)\n\nModo de uso:\nHumedece ligeramente el cabello\nPonte guantes de plástico\nAplica el sobre y masajea 15 min\nEnjuaga con abundante agua",
   "moneda": "MXN",
   "presentaciones": [
     {
@@ -16,13 +16,36 @@
   ],
   "imagenes": [
     {
-      "archivo": "01-imagen-prueba.svg",
-      "alt": "Ilustración de prueba del tinte de jengibre en shampoo"
+      "archivo": "01.webp",
+      "alt": "Tinte de jengibre en shampoo · 5 sobres: Captura de pantalla 2026-12-26 003725"
+    },
+    {
+      "archivo": "02.webp",
+      "alt": "Tinte de jengibre en shampoo · 5 sobres: Captura de pantalla 2026-12-26 003627"
+    },
+    {
+      "archivo": "03.webp",
+      "alt": "Tinte de jengibre en shampoo · 5 sobres: Captura de pantalla 2026-12-26 003535"
+    },
+    {
+      "archivo": "04.webp",
+      "alt": "Tinte de jengibre en shampoo · 5 sobres: Captura de pantalla 2026-12-26 003439"
+    },
+    {
+      "archivo": "05.webp",
+      "alt": "Tinte de jengibre en shampoo · 5 sobres: Captura de pantalla 2026-12-26 003408"
+    },
+    {
+      "archivo": "06.webp",
+      "alt": "Tinte de jengibre en shampoo · 5 sobres: Captura de pantalla 2026-12-26 003225"
     }
   ],
-  "etiquetas": ["Producto de prueba", "Sin amoníaco"],
+  "etiquetas": [
+    "Producto de prueba",
+    "Sin amoníaco"
+  ],
   "destacado": true,
   "activo": true,
   "orden": 1,
-  "actualizado_en": "2026-12-26T12:00:00.000Z"
+  "actualizado_en": "2026-12-26T11:00:30.447Z"
 }
