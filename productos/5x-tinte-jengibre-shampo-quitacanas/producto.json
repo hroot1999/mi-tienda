@@ -1,15 +1,15 @@
 {
   "version_esquema": "1.0",
   "slug": "5x-tinte-jengibre-shampo-quitacanas",
-  "nombre": "Shampoo Tinte Jengibre Quitacanas Pack 5 Sobres 30g",
-  "categoria": "Cuidado capilar",
-  "descripcion_corta": "Producto de prueba para validar el catálogo. Pack de 5 sobres de 30 g.",
-  "descripcion": "Olvídate de pasar horas en el salón o aguantar olores fuertes. Cubre canas en casa en una sola ducha con acabado negro natural y fórmula sin amoníaco (con extracto de jengibre, aceite de oliva y botánicos).\n\n¿Qué incluye?\n5 sobres de 30 g (rendimiento según largo y grosor del cabello)\n\nAplicación práctica con guantes (15 min de masaje)\n\nModo de uso:\nHumedece ligeramente el cabello\nPonte guantes de plástico\nAplica el sobre y masajea 15 min\nEnjuaga con abundante agua",
+  "nombre": "🧴 Tinte de Jengibre Shampo Quitacanas (5x)",
+  "categoria": "🌿 Belleza / Cuidado capilar",
+  "descripcion_corta": "🌿 Cubre canas con formato shampoo en sobre (5x 30 g), sin amoníaco y con extractos herbales. Compra contra entrega COD en México: paga al recibir 🚚💵.",
+  "descripcion": "🌿 Tinte de Jengibre Shampo Quitacanas (Pack de 5 sobres · 30 g c/u) — alternativa práctica en formato shampoo para cubrir canas desde casa con acabado negro natural y fórmula 100% libre de amoníaco, pensada para quienes buscan una rutina más suave que los tintes tradicionales.\n\n✨ Beneficios:\n🎨 Cobertura uniforme del cabello blanco, gris o amarillento con tono negro natural.\n🚫 Libre de amoníaco, sin olor picante y amigable con el cuero cabelludo.\n🌱 Enriquecido con extractos de jengibre, aceite de oliva, Ganoderma Lucidum, ginseng, Aloe Vera y Polygonum Multiflorum.\n⏱️ Aplicación rápida en una sola rutina de lavado sin salir de casa.\n\n📦¿Qué incluye?\n5 sobres de shampoo tinte quitacanas de 30 g cada uno (guantes según presentación/disponibilidad).\n\n📝 Modo de uso:\n1️⃣ Humedece ligeramente tu cabello.\n2️⃣ Colócate los guantes de plástico.\n3️⃣ Aplica el sobre sobre el cabello.\n4️⃣ Masajea durante 15 minutos hasta distribuir uniformemente.\n5️⃣ Enjuaga con abundante agua.\n\n🚚 Compra contra entrega (COD México):\nRecibe en la puerta de tu casa y paga al recibir (confirmación previa de domicilio y disponibilidad; envío sujeto a cobertura).\n\nNota: producto cosmético de uso externo; no sustituye valoración médica ni ofrece resultados garantizads iguales en todos los tipos de cabello.",
   "moneda": "MXN",
   "presentaciones": [
     {
       "id": "pack-5",
-      "nombre": "Pack de 5 sobres (30 g c/u)",
+      "nombre": "📦 Pack 5 sobres (30 g c/u)",
       "precio": 150,
       "precio_comparativo": null
     }
@@ -41,11 +41,15 @@
     }
   ],
   "etiquetas": [
-    "Producto de prueba",
-    "Sin amoníaco"
+    "💵 Pago al recibir",
+    "📦 Pack 5x",
+    "🌿 Sin amoníaco",
+    "🫚 Jengibre",
+    "🖤 Negro natural",
+    "🏠 COD México"
   ],
-  "destacado": true,
+  "destacado": false,
   "activo": true,
-  "orden": 1,
-  "actualizado_en": "2026-12-26T11:00:30.447Z"
+  "orden": 0,
+  "actualizado_en": "2026-12-27T06:03:47.185Z"
 }
