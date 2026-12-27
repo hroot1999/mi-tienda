@@ -1,0 +1,55 @@
+{
+  "version_esquema": "1.0",
+  "slug": "cepillo-de-aire-ionico-4-en-1",
+  "nombre": "✨ Cepillo De Aire Iónico 4 En 1",
+  "categoria": "Belleza",
+  "descripcion_corta": "⚡ Seca, alisa, da volumen y moldea en un paso con 1000 W 🔌 y 3 niveles 🌡️ (60°C–120°C). Compra contra entrega 🚚: paga al recibir 🏠💵.",
+  "descripcion": "✨ Cepillo De Aire Iónico 4 En 1 \n💇‍♀️.Combina secado, peinado, alisado y moldeado en un solo equipo para reducir tiempos frente al espejo ⏱️.\n\n📋 Especificaciones:\n⚡ Potencia: 1000 W · Voltaje: 110 V\n🌡️ Temperatura: 60°C a 120°C (3 niveles ajustables con interruptor giratorio)\n🌀 Diseño ovalado con tecnología de iones negativos para ayudar a controlar la estática y el frizz\n🖤 Formato portátil en color negro (material plástico)\n\n📦 Contenido:\n🪮 1 Cepillo Secador One Step 4 En 1 Multifuncional (plancha, peine, secador y rizador)\n\n🚚 Entrega y confianza (COD México):\n\n🏠 Recibe en la puerta de tu casa y paga al recibir (confirmación previa de domicilio y disponibilidad)\n\n🛡️ Garantía:\n✅ 20 días por defecto de fábrica. Los equipos se verifican antes del envío; no cubre daños por mal manejo de paquetería.",
+  "moneda": "MXN",
+  "presentaciones": [
+    {
+      "id": "pres-1",
+      "nombre": "Unidad · Negro (110 V)",
+      "precio": 450,
+      "precio_comparativo": null
+    }
+  ],
+  "imagenes": [
+    {
+      "archivo": "01.webp",
+      "alt": "✨ Cepillo De Aire Iónico 4 En 1: 3"
+    },
+    {
+      "archivo": "02.webp",
+      "alt": "✨ Cepillo De Aire Iónico 4 En 1: 4"
+    },
+    {
+      "archivo": "03.webp",
+      "alt": "✨ Cepillo De Aire Iónico 4 En 1: 5"
+    },
+    {
+      "archivo": "04.webp",
+      "alt": "✨ Cepillo De Aire Iónico 4 En 1: 6"
+    },
+    {
+      "archivo": "05.webp",
+      "alt": "✨ Cepillo De Aire Iónico 4 En 1: 2"
+    },
+    {
+      "archivo": "06.webp",
+      "alt": "✨ Cepillo De Aire Iónico 4 En 1: 1"
+    }
+  ],
+  "etiquetas": [
+    "Pago al recibir",
+    "4 en 1",
+    "1000 W",
+    "3 temperaturas",
+    "Anti-frizz",
+    "110 V"
+  ],
+  "destacado": false,
+  "activo": true,
+  "orden": 1,
+  "actualizado_en": "2026-12-27T05:51:28.996Z"
+}
