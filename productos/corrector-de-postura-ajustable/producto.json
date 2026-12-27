@@ -1,0 +1,47 @@
+{
+  "version_esquema": "1.0",
+  "slug": "corrector-de-postura-ajustable",
+  "nombre": "🧍‍♂️Corrector De Postura Ajustable",
+  "categoria": "🧘‍♂️ Bienestar / Cuidado postural",
+  "descripcion_corta": "🧍‍♂️Soporte postural ajustable con placa dorsal y correas cruzadas para casa, oficina o calle. Compra contra entrega 🚚: paga al recibir 💵.",
+  "descripcion": "🧍‍♂️ Corrector De Postura Ajustable. Diseñado para acompañar la alineación de hombros, clavícula y zona dorsal mediante placa de soporte 🧩 y correas elásticas regulables ↔️.\n\n✨ Beneficios:\n🦴 Ayuda a tirar los hombros hacia atrás y mantener una apariencia más recta.\n💻 Ajuste cruzado adaptable a jornadas de oficina, estudio, tareas en casa o caminatas ligeras 🚶‍♂️.\n🌬️ Material transpirable y ligero para uso gradual.\n\n📦 Qué incluye:\n🎒 1 Corrector de Postura Ajustable.\n\n📋 Modo de uso:\n👕 Coloca los tirantes sobre los hombros alineando la placa al centro de la espalda.\n🔗 Pasa las correas laterales hacia el frente y fíjalas con velcro sin apretar en exceso.\n🎚️ Ajusta la tensión según tu comodidad y úsalo de forma progresiva (evita dormir con él 🌙).\n\n🚚 Entrega y confianza (COD México 🇲🇽):\n🏠 Recibe en la puerta de tu casa y paga al recibir 💵, previa confirmación de domicilio y cobertura.\n\nℹ️ Nota: accesorio de soporte postural de uso externo; no sustituye valoración médica ni tratamient0 de condiciones de columna.",
+  "moneda": "MXN",
+  "presentaciones": [
+    {
+      "id": "pres-1",
+      "nombre": "📦 Unidad (Talla posterior al encargo)",
+      "precio": 250,
+      "precio_comparativo": null
+    }
+  ],
+  "imagenes": [
+    {
+      "archivo": "01.webp",
+      "alt": "🧍‍♂️Corrector De Postura Ajustable: 2"
+    },
+    {
+      "archivo": "02.webp",
+      "alt": "🧍‍♂️Corrector De Postura Ajustable: 1"
+    },
+    {
+      "archivo": "04.webp",
+      "alt": "🧍‍♂️Corrector De Postura Ajustable: 3"
+    },
+    {
+      "archivo": "05.webp",
+      "alt": "🧍‍♂️Corrector De Postura Ajustable: 4"
+    }
+  ],
+  "etiquetas": [
+    "💵 Pago al recibir",
+    "🎚️ Ajustable",
+    "🧩 Con placa",
+    "👥 Unisex",
+    "💻 Oficina",
+    "🏠COD México"
+  ],
+  "destacado": false,
+  "activo": true,
+  "orden": 0,
+  "actualizado_en": "2026-12-27T08:26:44.745Z"
+}
